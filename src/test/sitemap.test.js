@@ -6,5 +6,7 @@ describe('sitemap paths', () => {
     expect(sitePaths()).toContain('/commercial');
     expect(sitePaths()).toContain('/manhasset');
     expect(sitePaths()).toContain('/home-valuation');
+    expect(sitePaths()).toContain('/upsize');
+    expect(sitePaths()).toContain('/market-update');
   });
 });

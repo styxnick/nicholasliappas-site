@@ -191,6 +191,14 @@ export default function Footer({ track }) {
               >
                 Free Home Valuation
               </Link>
+              <Link to="/upsize"
+                style={{ fontFamily: FONT_SANS, fontSize: '13px', color: '#fff', textDecoration: 'none' }}>
+                Upsize
+              </Link>
+              <Link to="/market-update"
+                style={{ fontFamily: FONT_SANS, fontSize: '13px', color: '#fff', textDecoration: 'none' }}>
+                Market Update
+              </Link>
               <Link to="/moving-to-long-island"
                 style={{ fontFamily: FONT_SANS, fontSize: '13px', color: '#fff', textDecoration: 'none' }}>
                 Moving from NYC
@@ -202,6 +210,8 @@ export default function Footer({ track }) {
         {/* Bottom Copyright */}
         <div style={{
           display: 'flex',
+          flexWrap: 'wrap',
+          gap: '12px 24px',
           justifyContent: 'space-between',
           alignItems: 'center',
           fontFamily: FONT_SANS,

@@ -40,7 +40,7 @@ export default function ContactForm({ track, formName = 'contact', defaultIntere
   return (
     <div style={{
       background: '#fff', border: '1px solid #ccc',
-      padding: '56px',
+      padding: 'clamp(28px, 6vw, 56px)',
       position: 'relative'
     }}>
 

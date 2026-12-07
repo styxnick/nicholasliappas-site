@@ -11,7 +11,8 @@
 //   reserves `referrer` for the HTTP Referer); netlifyForms spreads it
 //   into every lead so the lead email and CSV show where it came from.
 //
-// page_type values: home, town, buyers_guide, valuation, commercial, legal, not_found
+// page_type values: home, town, buyers_guide, valuation, upsize, market_update,
+// relocation, commercial, legal, not_found
 //
 // Event vocabulary (see docs/superpowers/specs/2026-10-09-analytics-design.md):
 //   generate_lead { form_name, interest }
@@ -40,9 +41,15 @@ const LEGAL_PATHS = new Set(['/privacy', '/terms']);
 // Classify the current route so every event can be grouped by page type and
 // town without regex on URLs inside GA4.
 export function pageContext(pathname) {
-  const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+  // Pathname only. A UTM query string or hash must not change the page type.
+  let path = String(pathname || '/').split('#')[0].split('?')[0];
+  if (path.length > 1) path = path.replace(/\/+$/, '');
+  if (!path) path = '/';
   if (path === '/') return { page_type: 'home', town: '' };
   if (path === '/home-valuation') return { page_type: 'valuation', town: '' };
+  if (path === '/upsize') return { page_type: 'upsize', town: '' };
+  if (path === '/market-update') return { page_type: 'market_update', town: '' };
+  if (path === '/moving-to-long-island') return { page_type: 'relocation', town: '' };
   if (path === '/commercial') return { page_type: 'commercial', town: '' };
   if (LEGAL_PATHS.has(path)) return { page_type: 'legal', town: '' };
   const [, slug, rest] = path.split('/');

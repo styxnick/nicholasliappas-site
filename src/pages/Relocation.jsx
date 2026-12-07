@@ -72,7 +72,7 @@ export default function Relocation({ track }) {
             <h2 style={h2}>{r.matcher.heading}</h2>
             <p style={{ ...body, marginBottom: '36px' }}>{r.matcher.intro}</p>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '16px' }}>
             {r.matcher.towns.map((m) => {
               const town = towns[m.slug];
               const guide = guideForTown(m.slug);

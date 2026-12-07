@@ -12,6 +12,8 @@ import PrivacyPolicy from './pages/PrivacyPolicy';
 import Terms from './pages/Terms';
 import BuyersGuide from './pages/BuyersGuide';
 import Relocation from './pages/Relocation';
+import Upsize from './pages/Upsize';
+import MarketUpdate from './pages/MarketUpdate';
 import { getStyles } from './components/styles';
 import { initAnalytics, trackPageView, track } from './lib/analytics';
 
@@ -37,6 +39,8 @@ export default function App() {
         <Route path="/home-valuation" element={<HomeValuation track={track} />} />
         <Route path="/commercial" element={<Commercial track={track} />} />
         <Route path="/moving-to-long-island" element={<Relocation track={track} />} />
+        <Route path="/upsize" element={<Upsize track={track} />} />
+        <Route path="/market-update" element={<MarketUpdate track={track} />} />
         <Route path="/privacy" element={<PrivacyPolicy />} />
         <Route path="/terms" element={<Terms />} />
         <Route path="/:slug" element={<TownPage track={track} />} />
