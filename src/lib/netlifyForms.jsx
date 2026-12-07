@@ -3,7 +3,7 @@
 // Netlify only stores fields it discovered there at deploy time.
 // Every submission also carries the first-touch attribution fields
 // (landing_page, source, medium, campaign, referrer_url) from analytics.js.
-import { getAttribution } from './analytics';
+import { getAttribution, trackLead } from './analytics';
 
 export const HONEYPOT_FIELD = 'bot-field';
 
@@ -18,6 +18,7 @@ export async function submitNetlifyForm(formName, fields) {
     body
   });
   if (!res.ok) throw new Error(`Form POST failed: ${res.status}`);
+  trackLead(formName);
 }
 
 // Visually-hidden honeypot input. Must be rendered inside the <form>.

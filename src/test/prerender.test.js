@@ -27,6 +27,15 @@ describe('server render', () => {
     expect(render('/').html).toContain('colonial-home-loop-poster.jpg');
   });
 
+  it('discloses the Meta Pixel and Google Analytics on the privacy page', () => {
+    const { html } = render('/privacy');
+    expect(html).toContain('Automatic Advanced Matching');
+    expect(html).toContain('https://www.facebook.com/privacy/policy/');
+    expect(html).toContain('https://www.facebook.com/adpreferences');
+    expect(html).toContain('Google Analytics');
+    expect(html).toContain('December 7, 2026');
+  });
+
   it('renders the 404 page for unknown urls with noindex', () => {
     const { html, seo } = render('/__prerender__/not-found');
     expect(html).toContain('Page Not Found');
@@ -63,6 +72,14 @@ describe('buildDocument', () => {
     const out = buildDocument(template, '<p>x</p>', [{ title: 'A "q" <b>', meta: [{ name: 'description', content: 'd & "e"' }] }]);
     expect(out).toContain('<title>A &quot;q&quot; &lt;b&gt;</title>');
     expect(out).toContain('<meta name="description" content="d &amp; &quot;e&quot;" />');
+  });
+
+  it('keeps the Meta Pixel base code in the document head', () => {
+    expect(doc).toContain('https://connect.facebook.net/en_US/fbevents.js');
+    expect(doc).toContain("fbq('init', '29439410045680077')");
+    expect(doc).toContain("fbq('track', 'PageView')");
+    expect(doc).toContain('id=29439410045680077&ev=PageView&noscript=1');
+    expect(doc).toContain('https://www.googletagmanager.com');
   });
 
   it('maps routes to flat html files so Netlify serves them without a trailing slash', () => {
