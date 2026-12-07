@@ -13,7 +13,7 @@ export const marketUpdate = {
   title: 'North Shore Market Update | Nicholas Liappas | Compass',
   metaDescription: 'A December note from Nicholas Liappas: things to do this winter on the North Shore, and a short Nassau County market snapshot from OneKey MLS. Built Different, Sold Better.',
   tagline: 'Built Different, Sold Better.',
-  dek: 'A short note for people who already know Nick. Winter plans on the North Shore, then one public number for Nassau County. The number is not a price for your town.',
+  dek: 'Three North Shore holiday outings worth a weekend, plus where Nassau prices landed: the median single-family sale hit $871,000 in October, up 4.9% from a year ago.',
   winter: {
     heading: 'Things to do this winter on the North Shore',
     checked: 'December 7, 2026',
