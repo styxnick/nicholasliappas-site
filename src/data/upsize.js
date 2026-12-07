@@ -4,6 +4,14 @@
 
 export const upsize = {
   path: '/upsize',
+  // Hero photo behind the title. Files live in public/upsize/ as
+  // hero.{webp,jpg} (landscape) and hero-960.{webp,jpg} (phones; a portrait crop).
+  hero: {
+    src: '/upsize/hero',
+    small: '/upsize/hero-960',
+    alt: 'A generous backyard and bluestone patio behind a shingle colonial, with hydrangeas and a covered porch.',
+    position: 'center',
+  },
   title: 'You’ve Outgrown the House | North Shore Move-Up | Nicholas Liappas',
   metaDescription: 'Selling and buying in the same North Shore town. Nicholas Liappas, Licensed Associate Real Estate Broker at Compass, on a move-up in Manhasset, Port Washington, Roslyn, Sands Point, East Hills, Glen Head and Sea Cliff.',
   eyebrow: 'North Shore sellers',
