@@ -1,11 +1,18 @@
-// Single home for third-party analytics: Google Analytics 4 (+ dormant Meta Pixel).
+// Single home for third-party analytics: Google Analytics 4 and the Meta Pixel.
 //
-// - initAnalytics() loads the tag once, records first-touch attribution for
-//   the session, and resolves the internal-traffic flag.
+// - initAnalytics() loads the GA tag once, records first-touch attribution for
+//   the session, and resolves the internal-traffic flag. The Meta base snippet
+//   (fbq init, the first PageView, and the noscript image) lives in index.html
+//   so it runs before the bundle. If that snippet did not run, init loads the
+//   same pixel here without sending PageView.
 // - trackPageView() is called by App on every route change so SPA
 //   navigations are counted (gtag's automatic page_view only fires once).
+//   The landing PageView is not sent again when index.html already sent it.
 // - track(name, params) is passed down to components. Every event carries
 //   page_type, town and first_source so GA4 can group by them.
+// - trackLead(formName) sends the Meta Lead event after a successful Netlify
+//   form post (see src/lib/netlifyForms.jsx), with content_name set to the
+//   form name.
 // - getAttribution() returns the first-touch record (landing_page, source,
 //   medium, campaign, referrer_url; named referrer_url because Netlify Forms
 //   reserves `referrer` for the HTTP Referer); netlifyForms spreads it
@@ -25,8 +32,8 @@ import { towns } from '../data/towns';
 
 export const GA_MEASUREMENT_ID = 'G-1FTQ8KS469';
 
-// Set to your Meta Pixel ID (e.g. '1234567890') to enable Facebook tracking. Leave empty to disable.
-export const FB_PIXEL_ID = '';
+// Must match the fbq('init') id in the Meta Pixel snippet in index.html.
+export const FB_PIXEL_ID = '29439410045680077';
 
 const ATTR_KEY = 'nl_attr';
 const INTERNAL_KEY = 'nl_internal';
@@ -129,6 +136,10 @@ function remove(storage, key) {
 let initialized = false;
 let attribution = EMPTY_ATTRIBUTION;
 let internal = false;
+// True when index.html's base snippet already sent PageView for this document.
+let pixelBaseTrackedEntry = false;
+let pixelEntryPath = '';
+let pixelLeftEntry = false;
 
 export function getAttribution() {
   return { ...attribution };
@@ -178,6 +189,11 @@ export function initAnalytics({ location = window.location, referrer = document.
   if (initialized || typeof window === 'undefined') return;
   initialized = true;
 
+  // Landing URL for this document. When the base snippet already called
+  // fbq('track','PageView'), trackPageView skips that same path.
+  pixelEntryPath = `${location.pathname || '/'}${location.search || ''}`;
+  if (typeof window.fbq === 'function') pixelBaseTrackedEntry = true;
+
   // Automated browsers (Puppeteer, Playwright, WebDriver-driven audits) must not
   // count as visitors. 2026-11-05: a site audit showed up in GA4 as 137 "users".
   if (typeof navigator !== 'undefined' && navigator.webdriver) return;
@@ -200,14 +216,20 @@ export function initAnalytics({ location = window.location, referrer = document.
     window.gtag('config', GA_MEASUREMENT_ID, config);
   }
 
-  if (FB_PIXEL_ID) {
-    /* eslint-disable */
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-    document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    /* eslint-enable */
+  // Fallback only. index.html already inits the pixel and sends the first PageView.
+  if (FB_PIXEL_ID && typeof window.fbq !== 'function') {
+    const n = window.fbq = function () {
+      n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+    };
+    if (!window._fbq) window._fbq = n;
+    n.push = n;
+    n.loaded = true;
+    n.version = '2.0';
+    n.queue = [];
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://connect.facebook.net/en_US/fbevents.js';
+    document.head.appendChild(script);
     window.fbq('init', FB_PIXEL_ID);
   }
 }
@@ -222,8 +244,20 @@ export function trackPageView(path) {
       ...context(),
     });
   }
-  if (window.fbq && FB_PIXEL_ID) {
-    window.fbq('track', 'PageView');
+  if (typeof window.fbq === 'function') {
+    // index.html already sent PageView for this document. Skip calls that are
+    // still that first view, including a strict-mode remount of the same URL.
+    // After the visitor navigates away, later calls — including a return to
+    // the landing URL — are real route changes and are sent.
+    const stillOnEntry = pixelBaseTrackedEntry && !pixelLeftEntry && path === pixelEntryPath;
+    if (path !== pixelEntryPath) pixelLeftEntry = true;
+    if (!stillOnEntry) window.fbq('track', 'PageView');
+  }
+}
+
+export function trackLead(formName) {
+  if (typeof window.fbq === 'function') {
+    window.fbq('track', 'Lead', { content_name: formName });
   }
 }
 
@@ -232,8 +266,9 @@ export function track(name, params = {}) {
   if (window.gtag && GA_MEASUREMENT_ID) {
     window.gtag('event', name, { ...params, ...context() });
   }
-  if (window.fbq && FB_PIXEL_ID) {
-    if (name === 'generate_lead') window.fbq('track', 'Lead');
-    else if (name === 'cta_click') window.fbq('track', 'ViewContent');
+  // Lead is sent from trackLead on a successful form post, with content_name.
+  // Sending it here as well would double-count every submission.
+  if (typeof window.fbq === 'function' && name === 'cta_click') {
+    window.fbq('track', 'ViewContent');
   }
 }

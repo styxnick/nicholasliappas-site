@@ -12,6 +12,7 @@ const body = () => Object.fromEntries(new URLSearchParams(fetch.mock.calls[0][1]
 beforeEach(() => {
   window.sessionStorage.clear();
   window.localStorage.clear();
+  delete window.fbq;
   vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true })));
 });
 
@@ -60,8 +61,28 @@ describe('submitNetlifyForm attribution', () => {
   });
 
   it('still sends nothing when the honeypot is filled', async () => {
+    window.fbq = vi.fn();
     const { forms } = await load();
     await forms.submitNetlifyForm('contact', { name: 'bot', 'bot-field': 'x' });
     expect(fetch).not.toHaveBeenCalled();
+    expect(window.fbq).not.toHaveBeenCalled();
+  });
+
+  it('fires a Meta Lead with the form name only after a successful post', async () => {
+    window.fbq = vi.fn();
+    const { forms } = await load();
+    await forms.submitNetlifyForm('commercial', { name: 'A', 'bot-field': '' });
+    expect(window.fbq).toHaveBeenCalledTimes(1);
+    expect(window.fbq).toHaveBeenCalledWith('track', 'Lead', { content_name: 'commercial' });
+
+    window.fbq.mockClear();
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 502 })));
+    await expect(forms.submitNetlifyForm('buyers-guide', { name: 'A', 'bot-field': '' })).rejects.toThrow(/502/);
+    expect(window.fbq).not.toHaveBeenCalled();
+  });
+
+  it('does not throw when fbq is missing', async () => {
+    const { forms } = await load();
+    await expect(forms.submitNetlifyForm('home-valuation', { name: 'A', 'bot-field': '' })).resolves.toBeUndefined();
   });
 });

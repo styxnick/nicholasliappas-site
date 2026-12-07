@@ -18,6 +18,8 @@ beforeEach(() => {
   window.sessionStorage.clear();
   delete window.dataLayer;
   delete window.gtag;
+  delete window.fbq;
+  delete window._fbq;
   document.head.querySelectorAll('script').forEach((s) => s.remove());
 });
 
@@ -175,6 +177,58 @@ describe('trackPageView', () => {
   });
 });
 
+describe('Meta Pixel', () => {
+  it('does not repeat the base snippet PageView, then fires on a client route change', async () => {
+    window.fbq = vi.fn();
+    const m = await load();
+    const entry = '/manhasset?utm_source=meta';
+    m.initAnalytics(at(`${PROD}${entry}`));
+    m.trackPageView(entry);
+    m.trackPageView(entry);
+    expect(window.fbq).not.toHaveBeenCalled();
+    expect(events('page_view')).toHaveLength(2);
+
+    m.trackPageView('/upsize');
+    expect(window.fbq).toHaveBeenCalledTimes(1);
+    expect(window.fbq).toHaveBeenCalledWith('track', 'PageView');
+
+    window.fbq.mockClear();
+    m.trackPageView(entry);
+    expect(window.fbq).toHaveBeenCalledWith('track', 'PageView');
+  });
+
+  it('fires the first PageView from trackPageView when the base snippet did not run', async () => {
+    const m = await load();
+    m.initAnalytics(at(`${PROD}/`));
+    expect(document.head.querySelectorAll('script[src*="fbevents.js"]')).toHaveLength(1);
+    const calls = [];
+    const stub = window.fbq;
+    window.fbq = (...args) => { calls.push(args); return stub.apply(window, args); };
+    m.trackPageView('/');
+    expect(calls).toEqual([['track', 'PageView']]);
+  });
+
+  it('does not init the pixel a second time when the base snippet already did', async () => {
+    window.fbq = vi.fn();
+    const m = await load();
+    m.initAnalytics(at(`${PROD}/`));
+    m.initAnalytics(at(`${PROD}/`));
+    expect(document.head.querySelector('script[src*="fbevents.js"]')).toBeNull();
+    expect(window.fbq).not.toHaveBeenCalled();
+    expect(m.FB_PIXEL_ID).toBe('29439410045680077');
+  });
+
+  it('does not send Lead from track(); form posts own that event', async () => {
+    window.fbq = vi.fn();
+    const m = await load();
+    m.initAnalytics(at(`${PROD}/`));
+    m.track('generate_lead', { form_name: 'contact' });
+    expect(window.fbq).not.toHaveBeenCalled();
+    m.trackLead('contact');
+    expect(window.fbq).toHaveBeenCalledWith('track', 'Lead', { content_name: 'contact' });
+  });
+});
+
 describe('automated browsers', () => {
   it('loads no analytics at all when navigator.webdriver is set', async () => {
     Object.defineProperty(navigator, 'webdriver', { value: true, configurable: true });
@@ -184,8 +238,10 @@ describe('automated browsers', () => {
       m.trackPageView('/manhasset');
       m.track('generate_lead', { form_name: 'contact' });
       expect(document.head.querySelector('script[src*="googletagmanager"]')).toBeNull();
+      expect(document.head.querySelector('script[src*="fbevents.js"]')).toBeNull();
       expect(window.dataLayer).toBeUndefined();
       expect(window.gtag).toBeUndefined();
+      expect(window.fbq).toBeUndefined();
     } finally {
       Object.defineProperty(navigator, 'webdriver', { value: false, configurable: true });
     }
