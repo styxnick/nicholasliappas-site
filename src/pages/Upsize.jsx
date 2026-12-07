@@ -3,6 +3,7 @@ import { upsize as u } from '../data/upsize';
 import { getStyles, FONT_SANS } from '../components/styles';
 import ValuationForm from '../components/ValuationForm';
 import ComplianceNote from '../components/ComplianceNote';
+import Photo from '../components/Photo';
 import { useSeo, pageMeta, SITE_URL } from '../lib/seo';
 
 const INK = '#000';
@@ -14,9 +15,15 @@ const inlineLink = { fontFamily: FONT_SANS, fontSize: '12px', letterSpacing: '0.
 export default function Upsize({ track }) {
   const styles = getStyles(false);
   const seo = pageMeta({ title: u.title, description: u.metaDescription, path: u.path });
+  const heroImage = `${SITE_URL}${u.hero.src}.jpg`;
 
   useSeo({
     ...seo,
+    meta: [
+      ...seo.meta,
+      { property: 'og:image', content: heroImage },
+      { name: 'twitter:image', content: heroImage },
+    ],
     schemas: [
       {
         '@context': 'https://schema.org',
@@ -31,8 +38,10 @@ export default function Upsize({ track }) {
 
   return (
     <div style={styles.container}>
-      <section style={{ ...styles.hero, height: 'auto', minHeight: '480px', padding: '160px 24px 80px', background: '#000', textAlign: 'center' }}>
-        <div style={styles.heroContent}>
+      <section style={{ ...styles.hero, height: 'auto', minHeight: '560px', padding: '160px 24px 80px', background: '#000', textAlign: 'center' }}>
+        <Photo src={u.hero.src} small={u.hero.small} alt={u.hero.alt} eager position={u.hero.position} style={{ position: 'absolute', inset: 0, zIndex: 0 }} />
+        <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'rgba(10,10,10,0.5)', zIndex: 1 }} />
+        <div style={{ ...styles.heroContent, textShadow: '0 1px 14px rgba(0,0,0,0.6)' }}>
           <p style={{ fontFamily: FONT_SANS, fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '24px' }}>{u.eyebrow}</p>
           <h1 style={{ fontSize: 'clamp(34px, 6vw, 68px)', fontWeight: 300, lineHeight: 1.12, margin: '0 auto 24px', maxWidth: '16ch' }}>{u.heading}</h1>
           <p style={{ fontFamily: FONT_SANS, fontSize: 'clamp(13px, 2vw, 16px)', fontWeight: 500, letterSpacing: '0.08em', textTransform: 'uppercase', margin: 0 }}>{u.subtitle}</p>
