@@ -186,7 +186,7 @@ export default function Nav({ track }) {
       {renderLogo(isScrolled && !menuOpen)}
 
       <div className="nav-desktop">
-        <div style={styles.navLinks}>
+        <div className="nav-links" style={styles.navLinks}>
           <Link to="/" style={styles.navLink}>Home</Link>
           <Link to="/#about" style={styles.navLink}>About</Link>
           <Link to="/#services" style={styles.navLink}>Services</Link>
@@ -270,11 +270,15 @@ export default function Nav({ track }) {
             )}
           </div>
           <Link to="/commercial" style={styles.navLink}>Commercial</Link>
+          <Link to="/upsize" style={styles.navLink}>Upsize</Link>
+          <Link to="/market-update" style={styles.navLink}>Market Update</Link>
           <Link to="/#contact" style={styles.navLink}>Contact</Link>
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
-          {socialIcons(textColor)}
+          <div className="nav-social">
+            {socialIcons(textColor)}
+          </div>
           <Link to="/#contact" style={{
             ...styles.navLink,
             fontFamily: FONT_SANS,
@@ -342,6 +346,8 @@ export default function Nav({ track }) {
             </div>
           ))}
           <Link to="/home-valuation" style={{ ...menuLink, marginTop: '8px' }}>Home Valuation</Link>
+          <Link to="/upsize" style={menuLink}>Upsize</Link>
+          <Link to="/market-update" style={menuLink}>Market Update</Link>
           <Link to="/commercial" style={menuLink}>Commercial</Link>
           <Link to="/#contact" style={menuLink}>Contact</Link>
 

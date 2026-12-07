@@ -177,7 +177,7 @@ export default function BuyersGuide({ track }) {
 
           <nav aria-label="In this guide" style={{ background: '#fff', border: '1px solid #ccc', padding: '24px 28px', marginBottom: '56px' }}>
             <p style={{ ...cardLabel, margin: '0 0 10px' }}>In this guide</p>
-            <ol style={{ ...body, margin: 0, padding: 0, listStyle: 'none', columns: 2, columnGap: '32px', fontSize: '14px', lineHeight: 1.5 }}>
+            <ol className="guide-toc" style={{ ...body, margin: 0, padding: 0, listStyle: 'none', fontSize: '14px', lineHeight: 1.5 }}>
               {guide.sections.map((sec) => (
                 <li key={sec.id}><a href={`#${sec.id}`} style={{ color: INK, textDecoration: 'none', borderBottom: '1px solid #ccc' }}>{sec.heading}</a></li>
               ))}
@@ -205,7 +205,7 @@ export default function BuyersGuide({ track }) {
       </article>
 
       <section id="contact" style={{ padding: '120px 5%', background: '#fff', borderTop: '1px solid #ccc', scrollMarginTop: '72px' }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '80px', alignItems: 'center' }}>
+        <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '48px', alignItems: 'center' }}>
           <div>
             <p style={styles.sectionSubtitle}>Next step</p>
             <h2 style={styles.sectionTitle}>{guide.cta.heading}</h2>

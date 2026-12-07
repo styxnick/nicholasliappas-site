@@ -16,6 +16,23 @@ beforeEach(() => {
 });
 
 describe('submitNetlifyForm attribution', () => {
+  it('stamps an upsize ad click, including UTM source, on the valuation form', async () => {
+    const { analytics, forms } = await load();
+    analytics.initAnalytics({
+      location: new URL('https://nicholasliappas.com/upsize?utm_source=hugo&utm_medium=paid&utm_campaign=holiday-upsizer'),
+      referrer: 'https://www.facebook.com/',
+    });
+    await forms.submitNetlifyForm('home-valuation', { address: '1 Oak', zipCode: '11030', name: 'A', email: 'a@b.c', phone: '', 'bot-field': '' });
+    expect(body()).toMatchObject({
+      'form-name': 'home-valuation',
+      address: '1 Oak',
+      landing_page: '/upsize',
+      source: 'hugo',
+      medium: 'paid',
+      campaign: 'holiday-upsizer',
+    });
+  });
+
   it('spreads the five first-touch fields into every submission', async () => {
     const { analytics, forms } = await load();
     analytics.initAnalytics({

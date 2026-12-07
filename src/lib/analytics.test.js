@@ -99,6 +99,18 @@ describe('pageContext', () => {
     expect(pageContext('/terms')).toEqual({ page_type: 'legal', town: '' });
   });
 
+  it('classifies the campaign landing pages', () => {
+    expect(pageContext('/upsize')).toEqual({ page_type: 'upsize', town: '' });
+    expect(pageContext('/market-update')).toEqual({ page_type: 'market_update', town: '' });
+    expect(pageContext('/moving-to-long-island')).toEqual({ page_type: 'relocation', town: '' });
+  });
+
+  it('ignores a UTM query string and a hash', () => {
+    expect(pageContext('/upsize?utm_source=hugo&utm_medium=paid')).toEqual({ page_type: 'upsize', town: '' });
+    expect(pageContext('/home-valuation?utm_campaign=cma#form')).toEqual({ page_type: 'valuation', town: '' });
+    expect(pageContext('/manhasset/buyers-guide?utm_source=meta')).toEqual({ page_type: 'buyers_guide', town: 'manhasset' });
+  });
+
   it('classifies unknown slugs as not_found with no town', () => {
     expect(pageContext('/nowhere')).toEqual({ page_type: 'not_found', town: '' });
     expect(pageContext('/nowhere/buyers-guide')).toEqual({ page_type: 'not_found', town: '' });

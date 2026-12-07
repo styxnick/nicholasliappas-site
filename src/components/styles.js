@@ -47,7 +47,6 @@ export const getStyles = (isScrolled) => ({
   },
   navLinks: {
     display: 'flex',
-    gap: '48px',
     fontFamily: FONT_SANS,
     fontSize: '11px',
     fontWeight: 400,
@@ -58,7 +57,8 @@ export const getStyles = (isScrolled) => ({
     color: isScrolled ? '#000' : '#fff',
     textDecoration: 'none',
     transition: 'opacity 0.3s',
-    cursor: 'pointer'
+    cursor: 'pointer',
+    whiteSpace: 'nowrap'
   },
   hero: {
     height: '100vh',
@@ -128,7 +128,7 @@ export const getStyles = (isScrolled) => ({
     padding: '16px 20px',
     border: '1px solid #ccc',
     fontFamily: FONT_SANS,
-    fontSize: '14px',
+    fontSize: '16px',
     transition: 'all 0.3s ease',
     background: '#fff'
   },
