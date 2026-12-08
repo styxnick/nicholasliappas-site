@@ -1,5 +1,8 @@
 import { describe, it, expect } from 'vitest';
+import { statSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { render } from '../entry-server.jsx';
+import { mergeSeo } from '../../scripts/prerender.mjs';
 import { marketUpdate } from '../data/marketUpdate';
 
 const html = (path) => render(path).html;
@@ -39,6 +42,26 @@ describe('campaign landing pages', () => {
     expect(dollars).toEqual(expect.arrayContaining(allowed));
     expect(new Set(dollars)).toEqual(new Set(allowed));
     for (const source of marketUpdate.snapshot.sources) expect(page).toContain(source.href);
+  });
+
+  it('puts the Colonial photo behind the valuation title and keeps the form', () => {
+    const { html, seo } = render('/home-valuation');
+    expect(html).toContain('alt="White Colonial home on a North Shore lawn"');
+    expect(html).toContain('src="/home-valuation/hero.jpg"');
+    expect(html).toContain('/home-valuation/hero.webp');
+    expect(html).toContain('/home-valuation/hero-960.webp');
+    expect(mergeSeo(seo).meta).toContainEqual({ property: 'og:image', content: 'https://nicholasliappas.com/home-valuation/hero.jpg' });
+    expect(html).toContain('name="home-valuation"');
+    expect(html).toContain('Property Details');
+    expect(html).toContain('name="address"');
+    expect(html).toContain('name="zipCode"');
+    expect(html).toContain('>Next<');
+    for (const file of ['hero.jpg', 'hero.webp', 'hero-960.jpg', 'hero-960.webp']) {
+      const bytes = statSync(resolve(process.cwd(), `public/home-valuation/${file}`)).size;
+      expect(bytes, file).toBeGreaterThan(10_000);
+      expect(bytes, file).toBeLessThan(300_000);
+    }
+    expect(render('/upsize').html).not.toContain('/home-valuation/hero');
   });
 
   it('keeps UTM query strings on the ad landing routes', () => {
