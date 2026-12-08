@@ -39,7 +39,7 @@ export default function Upsize({ track }) {
   return (
     <div style={styles.container}>
       <section style={{ ...styles.hero, height: 'auto', minHeight: '560px', padding: '160px 24px 80px', background: '#000', textAlign: 'center' }}>
-        <Photo src={u.hero.src} small={u.hero.small} alt={u.hero.alt} eager position={u.hero.position} style={{ position: 'absolute', inset: 0, zIndex: 0 }} />
+        <Photo src={u.hero.src} small={u.hero.small} alt={u.hero.alt} eager width={1280} height={720} position={u.hero.position} style={{ position: 'absolute', inset: 0, zIndex: 0 }} />
         <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'rgba(10,10,10,0.5)', zIndex: 1 }} />
         <div style={{ ...styles.heroContent, textShadow: '0 1px 14px rgba(0,0,0,0.6)' }}>
           <p style={{ fontFamily: FONT_SANS, fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '24px' }}>{u.eyebrow}</p>

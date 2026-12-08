@@ -40,6 +40,8 @@ export const guides = {
       small: '/guides/manhasset/hero-960',
       alt: 'Plaza Avenue in downtown Manhasset, looking past the Manhasset Cinemas marquee in autumn',
       position: 'center 40%',
+      width: 1920,
+      height: 1280,
     },
     intro: 'Manhasset isn’t just one of the most desirable places to live in New York; it’s one of the most desirable in the country. It has a top-ranked school district, a sub-40-minute train ride to Midtown, Manhasset Bay at its doorstep, and streets lined with classic Colonial and Tudor homes. It’s a small, close-knit community, and the bar to entry is high. For those who buy here, it’s worth it.',
     sections: [
@@ -292,6 +294,8 @@ export const guides = {
       small: '/guides/port-washington/hero-960',
       alt: 'Sunset over the Port Washington waterfront, with string lights along the dock and boats moored in the harbor',
       position: 'center',
+      width: 1536,
+      height: 1024,
     },
     intro: 'Port Washington is a true waterfront town: surrounded by Manhasset Bay, Hempstead Harbor and Long Island Sound, with a lively downtown, a highly regarded school district, and its own train line into Manhattan. It offers a wider range of homes and prices than most North Shore towns, from condos near the water to estates in Sands Point, and a strong sense of community that ties it all together.',
     sections: [
@@ -570,6 +574,8 @@ export const guides = {
       small: '/guides/roslyn/hero-960',
       alt: 'Historic storefronts on Old Northern Boulevard in Roslyn, white clapboard shops with porches, a street lamp, and spring trees',
       position: 'center',
+      width: 1536,
+      height: 1024,
     },
     intro: 'Roslyn and East Hills combine one of Long Island’s most charming historic villages with some of its most sought-after suburban neighborhoods. Roslyn’s 1895 Clock Tower, harbor-front park and 19th-century streets give the area a character few towns can match, while East Hills offers spacious homes, quiet streets and one of the best village parks on the North Shore. Both are served primarily by the highly regarded Roslyn school district.',
     sections: [

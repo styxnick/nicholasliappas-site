@@ -6,7 +6,27 @@ import NotFound from './NotFound';
 import GuideForm from '../components/GuideForm';
 import Photo from '../components/Photo';
 import { guideForTown } from '../data/guides';
+import { townPages } from '../data/townPages';
 import { useSeo, pageMeta, SITE_URL } from '../lib/seo';
+
+const prose = {
+  fontFamily: FONT_SANS,
+  fontSize: '16px',
+  lineHeight: 1.6,
+  color: '#000',
+  margin: '0 0 16px',
+};
+
+function TownSection({ id, title, children }) {
+  return (
+    <section id={id} style={{ padding: '72px 5% 12px', background: '#fff' }}>
+      <div style={{ maxWidth: '760px', margin: '0 auto' }}>
+        <h2 style={{ fontSize: 'clamp(28px, 4vw, 40px)', fontWeight: 400, lineHeight: 1.2, margin: '0 0 20px' }}>{title}</h2>
+        {children}
+      </div>
+    </section>
+  );
+}
 
 export default function TownPage({ track }) {
   const { slug } = useParams();
@@ -30,32 +50,22 @@ export default function TownPage({ track }) {
     schemas: [
       {
         "@context": "https://schema.org",
-        "@type": ["RealEstateAgent", "LocalBusiness"],
-        "@id": `${canonicalUrl}#business`,
-        "name": `Nicholas Liappas – Real Estate in ${town.name}`,
+        "@type": "WebPage",
+        "@id": `${canonicalUrl}#webpage`,
         "url": canonicalUrl,
-        "image": `${SITE_URL}/nicholas-headshot.jpg`,
-        "telephone": "+1-516-214-7761",
-        "email": "nicholas.liappas@compass.com",
-        "priceRange": "$$$",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "1468 Northern Blvd",
-          "addressLocality": "Manhasset",
-          "addressRegion": "NY",
-          "postalCode": "11030",
-          "addressCountry": "US"
-        },
-        "areaServed": {
-          "@type": "City",
-          "name": town.name,
-          "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": town.lat,
-            "longitude": town.lng
-          }
-        },
-        "parentOrganization": { "@type": "Organization", "name": "Compass", "url": "https://www.compass.com" }
+        "name": town.title,
+        "description": town.metaDescription,
+        "about": { "@id": `${SITE_URL}/#business` },
+        "mainEntity": { "@id": `${SITE_URL}/#business` }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": (townPages[town.slug]?.faq || []).map((f) => ({
+          "@type": "Question",
+          "name": f.q,
+          "acceptedAnswer": { "@type": "Answer", "text": f.a }
+        }))
       },
       {
         "@context": "https://schema.org",
@@ -72,7 +82,7 @@ export default function TownPage({ track }) {
     return <NotFound />;
   }
 
-  const otherTowns = Object.values(towns).filter(t => t.slug !== slug);
+  const page = townPages[slug];
 
   return (
     <div style={styles.container}>
@@ -92,6 +102,8 @@ export default function TownPage({ track }) {
               small={town.hero.small}
               alt={town.hero.alt}
               eager
+              width={1280}
+              height={720}
               position={town.hero.position || 'center'}
               style={{ position: 'absolute', inset: 0, zIndex: 0 }}
             />
@@ -112,9 +124,9 @@ export default function TownPage({ track }) {
           </p>
 
           <h1 style={{
-            fontSize: 'clamp(36px, 8vw, 80px)',
+            fontSize: 'clamp(32px, 5vw, 64px)',
             fontWeight: 300,
-            lineHeight: 1,
+            lineHeight: 1.05,
             marginBottom: '24px',
             color: '#fff'
           }}>
@@ -190,6 +202,44 @@ export default function TownPage({ track }) {
         </div>
       </section>
 
+      {page && (
+        <>
+          <TownSection id="neighborhoods" title={page.neighborhoods.heading}>
+            {page.neighborhoods.paragraphs.map((p) => <p key={p.slice(0, 24)} style={prose}>{p}</p>)}
+            {page.guide && (
+              <p style={prose}>
+                <Link to={page.guide.href} onClick={() => track('cta_click', { cta: 'read_guide', placement: 'town_body' })} style={{ color: '#000' }}>{page.guide.label}</Link>
+              </p>
+            )}
+          </TownSection>
+          <TownSection id="schools" title={page.schools.heading}>
+            {page.schools.paragraphs.map((p) => <p key={p.slice(0, 24)} style={prose}>{p}</p>)}
+            <p style={prose}>
+              <a href={page.schools.link.href} target="_blank" rel="noopener noreferrer" style={{ color: '#000' }}>{page.schools.link.label}</a>
+            </p>
+          </TownSection>
+          <TownSection id="commute" title={page.commute.heading}>
+            {page.commute.paragraphs.map((p) => <p key={p.slice(0, 24)} style={prose}>{p}</p>)}
+          </TownSection>
+          <TownSection id="selling" title={page.selling.heading}>
+            {page.selling.paragraphs.map((p) => <p key={p.slice(0, 24)} style={prose}>{p}</p>)}
+            <p style={prose}>
+              <Link to="/home-valuation" onClick={() => track('cta_click', { cta: 'valuation', placement: 'town_body' })} style={{ color: '#000' }}>
+                What’s your {town.name} home worth?
+              </Link>
+            </p>
+          </TownSection>
+          <TownSection id="faq" title={`${town.name} questions`}>
+            {page.faq.map((f) => (
+              <div key={f.q}>
+                <h3 style={{ fontSize: '22px', fontWeight: 400, margin: '28px 0 8px' }}>{f.q}</h3>
+                <p style={prose}>{f.a}</p>
+              </div>
+            ))}
+          </TownSection>
+        </>
+      )}
+
       {/* Buyer's Guide (towns that have one in src/data/guides.js) */}
       {guideForTown(slug) && (
         <section id="buyers-guide" aria-label={`${town.name} Buyer's Guide`} style={{ padding: '120px 5%', background: '#fff', scrollMarginTop: '72px' }}>
@@ -208,7 +258,7 @@ export default function TownPage({ track }) {
                 ))}
               </ul>
               <Link to={`/${guideForTown(slug).slug}/buyers-guide`} onClick={() => track('cta_click', { cta: 'read_guide', placement: 'town' })} style={{ fontFamily: FONT_SANS, fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: '#000', textDecoration: 'none', borderBottom: '1px solid #000', paddingBottom: '4px' }}>
-                Read it online →
+                Read the {guideForTown(slug).town} buyer’s guide
               </Link>
             </div>
             <GuideForm track={track} guide={guideForTown(slug)} />
@@ -223,36 +273,13 @@ export default function TownPage({ track }) {
             ...styles.sectionTitle,
             textAlign: 'center',
             marginBottom: '60px'
-          }}>Market Snapshot</h2>
+          }}>At a glance</h2>
 
           <div style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
             gap: '40px'
           }}>
-            <div style={{
-              background: '#fff',
-              padding: '40px',
-              textAlign: 'center',
-              }}>
-              <p style={{
-                fontFamily: FONT_SANS,
-                fontSize: '12px',
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase',
-                color: '#000',
-                marginBottom: '12px'
-              }}>Average Price</p>
-              <p style={{
-                fontSize: '32px',
-                fontWeight: 300,
-                color: '#000',
-                marginBottom: '8px'
-              }}>
-                {town.avgPrice}
-              </p>
-            </div>
-
             <div style={{
               background: '#fff',
               padding: '40px',
@@ -367,17 +394,17 @@ export default function TownPage({ track }) {
             ...styles.sectionTitle,
             textAlign: 'center',
             marginBottom: '60px'
-          }}>Explore Other North Shore Communities</h2>
+          }}>Nearby towns</h2>
 
           <div style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
             gap: '24px'
           }}>
-            {otherTowns.map((t) => (
+            {page.nearby.map((n) => (
               <Link
-                key={t.slug}
-                to={`/${t.slug}`}
+                key={n.slug}
+                to={`/${n.slug}`}
                 style={{
                   padding: '40px',
                   background: '#fff',
@@ -399,7 +426,7 @@ export default function TownPage({ track }) {
                   marginBottom: '12px',
                   color: '#000',
                 }}>
-                  {t.name}
+                  {towns[n.slug].name}
                 </h3>
                 <p style={{
                   fontFamily: FONT_SANS,
@@ -408,7 +435,7 @@ export default function TownPage({ track }) {
                   marginBottom: '16px',
                   lineHeight: 1.5
                 }}>
-                  {t.description.substring(0, 120)}...
+                  {towns[n.slug].subtitle}
                 </p>
                 <span style={{
                   fontFamily: FONT_SANS,
@@ -418,7 +445,7 @@ export default function TownPage({ track }) {
                   color: '#000',
                   fontWeight: 500
                 }}>
-                  Explore {t.name} →
+                  {n.anchor}
                 </span>
               </Link>
             ))}

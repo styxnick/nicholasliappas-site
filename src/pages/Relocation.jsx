@@ -84,9 +84,9 @@ export default function Relocation({ track }) {
                   <p style={{ ...body, fontSize: '14px', marginBottom: '18px' }}><span style={lead}>Commute. </span>{m.commute}</p>
                   <p style={{ ...body, fontSize: '14px', marginBottom: '22px' }}><span style={lead}>Homes. </span>{town.style}.</p>
                   <div style={{ marginTop: 'auto', display: 'flex', flexWrap: 'wrap', gap: '14px 24px' }}>
-                    <Link to={`/${town.slug}`} onClick={() => track('cta_click', { cta: 'town_page', town: town.slug, placement: 'relocation' })} style={inlineLink}>{town.name} →</Link>
+                    <Link to={`/${town.slug}`} onClick={() => track('cta_click', { cta: 'town_page', town: town.slug, placement: 'relocation' })} style={inlineLink}>{town.name} real estate</Link>
                     {guide && (
-                      <Link to={`/${guide.slug}/buyers-guide`} onClick={() => track('cta_click', { cta: 'buyers_guide', town: town.slug, placement: 'relocation' })} style={inlineLink}>Buyer’s Guide →</Link>
+                      <Link to={`/${guide.slug}/buyers-guide`} onClick={() => track('cta_click', { cta: 'buyers_guide', town: town.slug, placement: 'relocation' })} style={inlineLink}>{guide.town} buyer’s guide</Link>
                     )}
                   </div>
                 </div>

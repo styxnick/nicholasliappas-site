@@ -43,7 +43,8 @@ export default function MarketUpdate({ track }) {
       <section style={{ ...styles.hero, height: 'auto', minHeight: '440px', padding: '160px 24px 80px', background: '#000', textAlign: 'center' }}>
         <div style={styles.heroContent}>
           <p style={{ fontFamily: FONT_SANS, fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '24px' }}>{m.issue}</p>
-          <h1 style={{ fontSize: 'clamp(34px, 6vw, 68px)', fontWeight: 300, lineHeight: 1.12, margin: '0 auto 24px', maxWidth: '14ch' }}>{m.tagline}</h1>
+          <h1 style={{ fontSize: 'clamp(34px, 6vw, 68px)', fontWeight: 300, lineHeight: 1.12, margin: '0 auto 24px', maxWidth: '16ch' }}>North Shore Market Update, December 2026</h1>
+          <p style={{ fontFamily: FONT_SANS, fontSize: 'clamp(13px, 2vw, 16px)', fontWeight: 500, letterSpacing: '0.08em', textTransform: 'uppercase', margin: '0 auto 16px' }}>{m.tagline}</p>
           <p style={{ fontFamily: FONT_SANS, fontSize: 'clamp(14px, 2vw, 16px)', lineHeight: 1.6, maxWidth: '560px', margin: '0 auto' }}>{m.dek}</p>
         </div>
       </section>

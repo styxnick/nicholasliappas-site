@@ -157,7 +157,7 @@ export default function BuyersGuide({ track }) {
       <section style={{ ...styles.hero, height: 'auto', minHeight: guide.hero ? '560px' : '480px', padding: '180px 24px 90px', background: '#000', textAlign: 'center' }}>
         {guide.hero && (
           <>
-            <Photo src={guide.hero.src} small={guide.hero.small} alt={guide.hero.alt} eager position={guide.hero.position} style={{ position: 'absolute', inset: 0, zIndex: 0 }} />
+            <Photo src={guide.hero.src} small={guide.hero.small} alt={guide.hero.alt} eager width={guide.hero.width} height={guide.hero.height} position={guide.hero.position} style={{ position: 'absolute', inset: 0, zIndex: 0 }} />
             <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'rgba(10,10,10,0.5)', zIndex: 1 }} />
           </>
         )}
@@ -173,7 +173,17 @@ export default function BuyersGuide({ track }) {
 
       <article style={{ padding: '80px 5% 60px', background: '#fff' }}>
         <div style={{ maxWidth: '680px', margin: '0 auto' }}>
-          <p style={{ ...body, fontSize: '19px', lineHeight: 1.5, color: INK, marginBottom: '40px' }}>{guide.intro}</p>
+          <p style={{ ...body, fontSize: '19px', lineHeight: 1.5, color: INK, marginBottom: '16px' }}>{guide.intro}</p>
+          <p style={{ ...body, fontSize: '15px', marginBottom: '40px' }}>
+            <Link to={`/${slug}`} style={{ color: INK }}>{town.name} real estate</Link>
+            {(guide.alsoFor || []).map((s) => (
+              <span key={s}> · <Link to={`/${s}`} style={{ color: INK }}>{towns[s].name} real estate</Link></span>
+            ))}
+            {' · '}
+            <Link to="/home-valuation" style={{ color: INK }}>Free home valuation</Link>
+            {' · '}
+            <Link to="/moving-to-long-island" style={{ color: INK }}>Moving to Long Island from NYC</Link>
+          </p>
 
           <nav aria-label="In this guide" style={{ background: '#fff', border: '1px solid #ccc', padding: '24px 28px', marginBottom: '56px' }}>
             <p style={{ ...cardLabel, margin: '0 0 10px' }}>In this guide</p>

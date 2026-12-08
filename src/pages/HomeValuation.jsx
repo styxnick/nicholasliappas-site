@@ -16,12 +16,27 @@ const HERO = {
 export default function HomeValuation({ track }) {
   const styles = getStyles(false);
 
+  const description = 'Free, no-obligation North Shore home valuation. Nicholas Liappas at Compass prepares a personal market analysis for Manhasset, Port Washington and Roslyn.';
   const seo = pageMeta({
-    title: 'Free Home Valuation | Nicholas Liappas | Compass Real Estate',
-    description: 'Free, no-obligation North Shore home valuation. Nicholas Liappas at Compass prepares a personal market analysis for Manhasset, Port Washington and Roslyn.',
+    title: 'Free Home Valuation: Manhasset, Port Washington, Roslyn | Nicholas Liappas',
+    description,
     path: '/home-valuation'
   });
   const heroImage = `${SITE_URL}${HERO.src}.jpg`;
+  const valuationFaqs = [
+    {
+      q: 'How is a CMA different from a Zestimate?',
+      a: 'A comparative market analysis is a review of recent sales and current listings around a specific address, prepared for that house. A Zestimate is an automated estimate published by Zillow. They are not the same thing, and neither one is a formal appraisal.',
+    },
+    {
+      q: 'How long does a home valuation take?',
+      a: 'After you send the address, Nicholas prepares the analysis and reaches out within 24–48 hours.',
+    },
+    {
+      q: 'Is the valuation free, and is there an obligation?',
+      a: 'Yes. The valuation is free, and requesting it does not obligate you to list the house or to hire Nicholas.',
+    },
+  ];
   useSeo({
     ...seo,
     meta: [
@@ -29,7 +44,42 @@ export default function HomeValuation({ track }) {
       { name: 'keywords', content: 'home valuation, free home valuation, CMA, comparative market analysis, North Shore real estate, Manhasset valuation, Port Washington valuation' },
       { property: 'og:image', content: heroImage },
       { name: 'twitter:image', content: heroImage },
-    ]
+    ],
+    schemas: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        '@id': `${SITE_URL}/home-valuation#webpage`,
+        url: `${SITE_URL}/home-valuation`,
+        name: seo.title,
+        description,
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: 'Comparative market analysis',
+        serviceType: 'Comparative market analysis',
+        url: `${SITE_URL}/home-valuation`,
+        provider: { '@id': `${SITE_URL}/#business` },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Home valuation', item: `${SITE_URL}/home-valuation` },
+        ],
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: valuationFaqs.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      },
+    ],
   });
 
   return (
@@ -42,7 +92,7 @@ export default function HomeValuation({ track }) {
         background: '#000',
         textAlign: 'center'
       }}>
-        <Photo src={HERO.src} small={HERO.small} alt={HERO.alt} eager position={HERO.position} style={{ position: 'absolute', inset: 0, zIndex: 0 }} />
+        <Photo src={HERO.src} small={HERO.small} alt={HERO.alt} eager width={1280} height={720} position={HERO.position} style={{ position: 'absolute', inset: 0, zIndex: 0 }} />
         <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'rgba(10,10,10,0.5)', zIndex: 1 }} />
         <div style={{ ...styles.heroContent, textShadow: '0 1px 14px rgba(0,0,0,0.6)' }}>
           <h1 style={{
@@ -83,6 +133,18 @@ export default function HomeValuation({ track }) {
       {/* Valuation Form Section */}
       <section id="cma" style={{ padding: '120px 5%', background: '#fff', scrollMarginTop: '90px' }}>
         <ValuationForm track={track} />
+      </section>
+
+      <section id="valuation-faq" aria-label="Valuation questions" style={{ padding: '40px 5% 80px', background: '#fff' }}>
+        <div style={{ maxWidth: '760px', margin: '0 auto' }}>
+          <h2 style={{ fontSize: 'clamp(28px, 4vw, 40px)', fontWeight: 400, margin: '0 0 8px' }}>Questions about the valuation</h2>
+          {valuationFaqs.map((f) => (
+            <div key={f.q}>
+              <h3 style={{ fontSize: '22px', fontWeight: 400, margin: '28px 0 8px' }}>{f.q}</h3>
+              <p style={{ fontFamily: FONT_SANS, fontSize: '16px', lineHeight: 1.6, margin: 0 }}>{f.a}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
       {/* Why Valuation Section */}

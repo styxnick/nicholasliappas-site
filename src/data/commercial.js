@@ -96,7 +96,7 @@ export const faqs = [
 ];
 
 export const seo = {
-  title: 'North Shore and Queens Commercial Real Estate | Nicholas Liappas',
+  title: 'Commercial Real Estate Broker: North Shore & Queens | Nicholas Liappas',
   description: 'Commercial sales and leasing: land, retail, office, medical, mixed-use and industrial property on Long Island’s North Shore, in Queens and the North Fork.',
 };
 

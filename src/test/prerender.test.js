@@ -88,7 +88,7 @@ describe('buildDocument', () => {
 
   it('writes the route title, description, canonical and open graph tags once each', () => {
     expect(doc.match(/<title>/g)).toHaveLength(1);
-    expect(doc).toMatch(/<title>Manhasset Real Estate \| Homes for Sale \| Nicholas Liappas<\/title>/);
+    expect(doc).toMatch(/<title>Manhasset Real Estate Agent &amp; Homes for Sale \| Nicholas Liappas, Compass<\/title>/);
     expect(doc.match(/<meta name="description"/g)).toHaveLength(1);
     expect(doc.match(/<link rel="canonical"/g)).toHaveLength(1);
     expect(doc).toContain('<link rel="canonical" href="https://nicholasliappas.com/manhasset" data-seo-ssr />');
