@@ -7,7 +7,7 @@ export const relocation = {
   title: 'Moving from NYC to Long Island’s North Shore | Nicholas Liappas',
   metaDescription: 'Leaving the city for Long Island? Nicholas Liappas at Compass matches NYC buyers with the right North Shore town: commute, schools, housing and how buying here differs.',
   eyebrow: 'Moving from New York City',
-  heading: 'Get more breathing room on Long Island',
+  heading: 'Moving to Long Island from NYC: A North Shore Guide',
   subtitle: 'A North Shore guide for buyers leaving the city',
   intro: 'Twenty-five miles from Midtown, the North Shore of Long Island trades a two-bedroom for a yard, a parking space for a driveway, and a building for a town. The hard part isn’t deciding to leave the city. It’s deciding where to land. Here’s how we help city buyers choose.',
   whatChanges: {

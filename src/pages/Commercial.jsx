@@ -97,7 +97,7 @@ export default function Commercial({ track }) {
     <div style={styles.container}>
       {/* Hero */}
       <section style={{ ...styles.hero, minHeight: '640px', height: 'auto', padding: '200px 0 120px' }}>
-        <Photo src="/commercial/hero" small="/commercial/hero-960" alt="" eager style={{ position: 'absolute', inset: 0, zIndex: 0 }} />
+        <Photo src="/commercial/hero" small="/commercial/hero-960" alt="" eager width={1280} height={720} style={{ position: 'absolute', inset: 0, zIndex: 0 }} />
         <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'rgba(10,10,10,0.45)', zIndex: 1 }} />
         <div style={{ ...styles.heroContent, maxWidth: '900px' }}>
           <p className="eyebrow-sm" style={{ fontFamily: FONT_SANS, fontSize: '11px', textTransform: 'uppercase', marginBottom: '24px', }}>
