@@ -287,6 +287,12 @@ export const guides = {
     updated: 'November 2026',
     publishedAt: '2026-11-09',
     modifiedAt: '2026-11-09',
+    hero: {
+      src: '/guides/port-washington/hero',
+      small: '/guides/port-washington/hero-960',
+      alt: 'Sunset over the Port Washington waterfront, with string lights along the dock and boats moored in the harbor',
+      position: 'center',
+    },
     intro: 'Port Washington is a true waterfront town: surrounded by Manhasset Bay, Hempstead Harbor and Long Island Sound, with a lively downtown, a highly regarded school district, and its own train line into Manhattan. It offers a wider range of homes and prices than most North Shore towns, from condos near the water to estates in Sands Point, and a strong sense of community that ties it all together.',
     sections: [
       {

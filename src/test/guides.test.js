@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { guides, guideForTown } from '../data/guides.js';
 import { towns } from '../data/towns.js';
-import { existsSync } from 'node:fs';
+import { existsSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -25,6 +25,20 @@ describe('guides', () => {
     const text = JSON.stringify(guides);
     const amps = [...text.matchAll(/[A-Za-z]+ & [A-Za-z]+/g)].map((m) => m[0]);
     expect(amps.filter((a) => !/^(Bryant & Cooper|Science & the)$/.test(a))).toEqual([]);
+  });
+
+  it('uses the waterfront photo on the Port Washington guide', () => {
+    const hero = guides['port-washington'].hero;
+    expect(hero.alt).toBe('Sunset over the Port Washington waterfront, with string lights along the dock and boats moored in the harbor');
+    expect(hero.src).toBe('/guides/port-washington/hero');
+    expect(hero.small).toBe('/guides/port-washington/hero-960');
+    for (const base of [hero.src, hero.small]) {
+      for (const ext of ['webp', 'jpg']) {
+        const bytes = statSync(path.join(PUBLIC, `${base}.${ext}`)).size;
+        expect(bytes, `${base}.${ext}`).toBeGreaterThan(10_000);
+        expect(bytes, `${base}.${ext}`).toBeLessThan(300_000);
+      }
+    }
   });
 
   it('ship every hero photo they reference', () => {
