@@ -22,12 +22,13 @@ describe('server render', () => {
     expect(html).toContain('class="nav-mobile"');
   });
 
-  it('uses the approved photo as the hero on Manhasset, Port Washington, Roslyn, and East Hills only', () => {
+  it('uses the approved photo as the hero on Manhasset, Port Washington, Roslyn, East Hills, and Glen Head only', () => {
     const photos = [
       ['/manhasset', '/towns/manhasset/hero', 'Spring on the North Shore: a white Colonial in Manhasset framed by flowering trees and azaleas'],
       ['/port-washington', '/towns/port-washington/hero', 'Sunset over Manhasset Bay from Port Washington, with the Manhattan skyline on the horizon'],
       ['/roslyn', '/towns/roslyn/hero', 'Roslyn Duck Pond in spring with cherry blossoms and the historic clock tower'],
       ['/east-hills', '/towns/east-hills/hero', 'Entrance to the Village of East Hills park with its stone gate and village seal'],
+      ['/glen-head', '/towns/glen-head/hero', 'Tree-lined residential street in Glen Head at golden hour'],
     ];
     for (const [route, base, alt] of photos) {
       const { html, seo } = render(route);
@@ -42,7 +43,7 @@ describe('server render', () => {
         expect(bytes, file).toBeLessThan(300_000);
       }
     }
-    expect(render('/glen-head').html).not.toContain('/towns/');
+    expect(render('/glenwood-landing').html).not.toContain('/towns/');
     expect(render('/').html).not.toContain('/towns/');
     expect(render('/upsize').html).not.toContain('/towns/');
     const guide = render('/manhasset/buyers-guide').html;
