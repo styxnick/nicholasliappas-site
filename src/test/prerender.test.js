@@ -22,10 +22,11 @@ describe('server render', () => {
     expect(html).toContain('class="nav-mobile"');
   });
 
-  it('uses the approved photo as the hero on Manhasset and Port Washington only', () => {
+  it('uses the approved photo as the hero on Manhasset, Port Washington, and Roslyn only', () => {
     const photos = [
       ['/manhasset', '/towns/manhasset/hero', 'Spring on the North Shore: a white Colonial in Manhasset framed by flowering trees and azaleas'],
       ['/port-washington', '/towns/port-washington/hero', 'Sunset over Manhasset Bay from Port Washington, with the Manhattan skyline on the horizon'],
+      ['/roslyn', '/towns/roslyn/hero', 'Roslyn Duck Pond in spring with cherry blossoms and the historic clock tower'],
     ];
     for (const [route, base, alt] of photos) {
       const { html, seo } = render(route);
@@ -40,12 +41,17 @@ describe('server render', () => {
         expect(bytes, file).toBeLessThan(300_000);
       }
     }
-    expect(render('/roslyn').html).not.toContain('/towns/');
+    expect(render('/east-hills').html).not.toContain('/towns/');
     expect(render('/').html).not.toContain('/towns/');
     expect(render('/upsize').html).not.toContain('/towns/');
     const guide = render('/manhasset/buyers-guide').html;
     expect(guide).toContain('/guides/manhasset/hero.jpg');
     expect(guide).not.toContain('/towns/manhasset/hero');
+    const roslynGuide = render('/roslyn/buyers-guide');
+    expect(roslynGuide.html).toContain('/guides/roslyn/hero.jpg');
+    expect(roslynGuide.html).toContain('Historic storefronts on Old Northern Boulevard in Roslyn, white clapboard shops with porches, a street lamp, and spring trees');
+    expect(roslynGuide.html).not.toContain('/towns/roslyn/hero');
+    expect(mergeSeo(roslynGuide.seo).meta).toContainEqual({ property: 'og:image', content: 'https://nicholasliappas.com/guides/roslyn/hero.jpg' });
   });
 
   it('does not put the hero video in the static home page', () => {

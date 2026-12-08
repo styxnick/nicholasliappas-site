@@ -565,6 +565,12 @@ export const guides = {
     updated: 'November 2026',
     publishedAt: '2026-11-09',
     modifiedAt: '2026-11-09',
+    hero: {
+      src: '/guides/roslyn/hero',
+      small: '/guides/roslyn/hero-960',
+      alt: 'Historic storefronts on Old Northern Boulevard in Roslyn, white clapboard shops with porches, a street lamp, and spring trees',
+      position: 'center',
+    },
     intro: 'Roslyn and East Hills combine one of Long Island’s most charming historic villages with some of its most sought-after suburban neighborhoods. Roslyn’s 1895 Clock Tower, harbor-front park and 19th-century streets give the area a character few towns can match, while East Hills offers spacious homes, quiet streets and one of the best village parks on the North Shore. Both are served primarily by the highly regarded Roslyn school district.',
     sections: [
       {
