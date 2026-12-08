@@ -2,6 +2,14 @@ export const towns = {
   manhasset: {
     name: "Manhasset",
     slug: "manhasset",
+    // Optional hero behind the title. Files live in public/towns/<slug>/ as
+    // hero.{webp,jpg} (landscape) and hero-960.{webp,jpg} (phones; a portrait crop).
+    hero: {
+      src: "/towns/manhasset/hero",
+      small: "/towns/manhasset/hero-960",
+      alt: "Spring on the North Shore: a white Colonial in Manhasset framed by flowering trees and azaleas",
+      position: "center",
+    },
     title: "Manhasset Real Estate | Homes for Sale | Nicholas Liappas",
     metaDescription: "Find homes for sale in Manhasset, NY with Nicholas Liappas at Compass. Local knowledge, construction expertise and record-breaking results on the North Shore.",
     h1: "Manhasset Real\u00a0Estate",
@@ -17,6 +25,12 @@ export const towns = {
   "port-washington": {
     name: "Port Washington",
     slug: "port-washington",
+    hero: {
+      src: "/towns/port-washington/hero",
+      small: "/towns/port-washington/hero-960",
+      alt: "Sunset over Manhasset Bay from Port Washington, with the Manhattan skyline on the horizon",
+      position: "center",
+    },
     title: "Port Washington Real Estate | Homes for Sale | Nicholas Liappas",
     metaDescription: "Search homes for sale in Port Washington, NY. Nicholas Liappas at Compass offers expert guidance for buyers and sellers in Port Washington and Sands Point.",
     h1: "Port Washington Real\u00a0Estate",

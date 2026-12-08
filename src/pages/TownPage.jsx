@@ -4,6 +4,7 @@ import { getStyles, FONT_SANS } from '../components/styles';
 import ContactForm from '../components/ContactForm';
 import NotFound from './NotFound';
 import GuideForm from '../components/GuideForm';
+import Photo from '../components/Photo';
 import { guideForTown } from '../data/guides';
 import { useSeo, pageMeta, SITE_URL } from '../lib/seo';
 
@@ -14,12 +15,17 @@ export default function TownPage({ track }) {
 
   const canonicalUrl = town ? `${SITE_URL}/${town.slug}` : null;
   const seo = town ? pageMeta({ title: town.title, description: town.metaDescription, path: `/${town.slug}` }) : null;
+  const heroImage = town?.hero ? `${SITE_URL}${town.hero.src}.jpg` : null;
 
   useSeo(town ? {
     ...seo,
     meta: [
       ...seo.meta,
       { name: 'keywords', content: `${town.name} real estate, homes for sale ${town.name}, ${town.name} real estate agent, Nicholas Liappas, Compass` },
+      ...(heroImage ? [
+        { property: 'og:image', content: heroImage },
+        { name: 'twitter:image', content: heroImage },
+      ] : []),
     ],
     schemas: [
       {
@@ -73,12 +79,26 @@ export default function TownPage({ track }) {
       {/* Hero Section */}
       <section style={{
         ...styles.hero,
-        paddingTop: '200px',
-        minHeight: '600px',
+        ...(town.hero
+          ? { height: 'auto', minHeight: '640px', padding: '200px 24px 120px' }
+          : { paddingTop: '200px', minHeight: '600px' }),
         background: '#000',
         textAlign: 'center'
       }}>
-        <div style={styles.heroContent}>
+        {town.hero && (
+          <>
+            <Photo
+              src={town.hero.src}
+              small={town.hero.small}
+              alt={town.hero.alt}
+              eager
+              position={town.hero.position || 'center'}
+              style={{ position: 'absolute', inset: 0, zIndex: 0 }}
+            />
+            <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'rgba(10,10,10,0.5)', zIndex: 1 }} />
+          </>
+        )}
+        <div style={{ ...styles.heroContent, ...(town.hero ? { textShadow: '0 1px 14px rgba(0,0,0,0.6)' } : {}) }}>
           <p style={{
             fontFamily: FONT_SANS,
             fontSize: '11px',

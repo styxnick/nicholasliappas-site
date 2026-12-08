@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { render } from '../entry-server.jsx';
 import { buildDocument, mergeSeo, outputPath } from '../../scripts/prerender.mjs';
@@ -20,6 +20,32 @@ describe('server render', () => {
     const { html } = render('/manhasset');
     expect(html).toContain('class="nav-desktop"');
     expect(html).toContain('class="nav-mobile"');
+  });
+
+  it('uses the approved photo as the hero on Manhasset and Port Washington only', () => {
+    const photos = [
+      ['/manhasset', '/towns/manhasset/hero', 'Spring on the North Shore: a white Colonial in Manhasset framed by flowering trees and azaleas'],
+      ['/port-washington', '/towns/port-washington/hero', 'Sunset over Manhasset Bay from Port Washington, with the Manhattan skyline on the horizon'],
+    ];
+    for (const [route, base, alt] of photos) {
+      const { html, seo } = render(route);
+      expect(html, route).toContain(`alt="${alt}"`);
+      expect(html, route).toContain(`src="${base}.jpg"`);
+      expect(html, route).toContain(`${base}.webp`);
+      expect(html, route).toContain(`${base}-960.webp`);
+      expect(mergeSeo(seo).meta, route).toContainEqual({ property: 'og:image', content: `https://nicholasliappas.com${base}.jpg` });
+      for (const file of [`${base}.jpg`, `${base}.webp`, `${base}-960.jpg`, `${base}-960.webp`]) {
+        const bytes = statSync(resolve(process.cwd(), `public${file}`)).size;
+        expect(bytes, file).toBeGreaterThan(10_000);
+        expect(bytes, file).toBeLessThan(300_000);
+      }
+    }
+    expect(render('/roslyn').html).not.toContain('/towns/');
+    expect(render('/').html).not.toContain('/towns/');
+    expect(render('/upsize').html).not.toContain('/towns/');
+    const guide = render('/manhasset/buyers-guide').html;
+    expect(guide).toContain('/guides/manhasset/hero.jpg');
+    expect(guide).not.toContain('/towns/manhasset/hero');
   });
 
   it('does not put the hero video in the static home page', () => {
