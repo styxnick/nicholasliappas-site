@@ -88,6 +88,12 @@ export const towns = {
   "glen-head": {
     name: "Glen Head",
     slug: "glen-head",
+    hero: {
+      src: "/towns/glen-head/hero",
+      small: "/towns/glen-head/hero-960",
+      alt: "Tree-lined residential street in Glen Head at golden hour",
+      position: "center",
+    },
     title: "Glen Head Real Estate | Homes for Sale | Nicholas Liappas",
     metaDescription: "Browse homes for sale in Glen Head, NY. Nicholas Liappas at Compass offers expert North Shore real estate guidance for Glen Head buyers and sellers.",
     h1: "Glen Head Real\u00a0Estate",
