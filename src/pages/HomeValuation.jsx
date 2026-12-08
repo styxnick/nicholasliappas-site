@@ -1,7 +1,17 @@
 import { getStyles, FONT_SANS } from '../components/styles';
 import ValuationForm from '../components/ValuationForm';
-import { useSeo, pageMeta } from '../lib/seo';
+import Photo from '../components/Photo';
+import { useSeo, pageMeta, SITE_URL } from '../lib/seo';
 import { GOOGLE_REVIEWS_URL } from '../data/site';
+
+// Hero behind the title. Files live in public/home-valuation/ as
+// hero.{webp,jpg} (landscape) and hero-960.{webp,jpg} (phones; a portrait crop).
+const HERO = {
+  src: '/home-valuation/hero',
+  small: '/home-valuation/hero-960',
+  alt: 'White Colonial home on a North Shore lawn',
+  position: 'center',
+};
 
 export default function HomeValuation({ track }) {
   const styles = getStyles(false);
@@ -11,11 +21,14 @@ export default function HomeValuation({ track }) {
     description: 'Free, no-obligation North Shore home valuation. Nicholas Liappas at Compass prepares a personal market analysis for Manhasset, Port Washington and Roslyn.',
     path: '/home-valuation'
   });
+  const heroImage = `${SITE_URL}${HERO.src}.jpg`;
   useSeo({
     ...seo,
     meta: [
       ...seo.meta,
       { name: 'keywords', content: 'home valuation, free home valuation, CMA, comparative market analysis, North Shore real estate, Manhasset valuation, Port Washington valuation' },
+      { property: 'og:image', content: heroImage },
+      { name: 'twitter:image', content: heroImage },
     ]
   });
 
@@ -29,7 +42,9 @@ export default function HomeValuation({ track }) {
         background: '#000',
         textAlign: 'center'
       }}>
-        <div style={styles.heroContent}>
+        <Photo src={HERO.src} small={HERO.small} alt={HERO.alt} eager position={HERO.position} style={{ position: 'absolute', inset: 0, zIndex: 0 }} />
+        <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'rgba(10,10,10,0.5)', zIndex: 1 }} />
+        <div style={{ ...styles.heroContent, textShadow: '0 1px 14px rgba(0,0,0,0.6)' }}>
           <h1 style={{
             fontSize: 'clamp(36px, 8vw, 80px)',
             fontWeight: 300,
