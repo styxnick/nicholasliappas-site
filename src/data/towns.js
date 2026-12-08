@@ -46,6 +46,12 @@ export const towns = {
   roslyn: {
     name: "Roslyn",
     slug: "roslyn",
+    hero: {
+      src: "/towns/roslyn/hero",
+      small: "/towns/roslyn/hero-960",
+      alt: "Roslyn Duck Pond in spring with cherry blossoms and the historic clock tower",
+      position: "center",
+    },
     title: "Roslyn Real Estate | Homes for Sale | Nicholas Liappas",
     metaDescription: "Explore homes for sale in Roslyn and Roslyn Heights, NY. Nicholas Liappas at Compass delivers record-breaking results for Roslyn buyers and sellers.",
     h1: "Roslyn Real\u00a0Estate",
