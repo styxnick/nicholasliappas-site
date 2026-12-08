@@ -67,6 +67,12 @@ export const towns = {
   "east-hills": {
     name: "East Hills",
     slug: "east-hills",
+    hero: {
+      src: "/towns/east-hills/hero",
+      small: "/towns/east-hills/hero-960",
+      alt: "Entrance to the Village of East Hills park with its stone gate and village seal",
+      position: "center",
+    },
     title: "East Hills Real Estate | Homes for Sale | Nicholas Liappas",
     metaDescription: "Find your dream home in East Hills, NY with Nicholas Liappas at Compass. Expert guidance for buyers and sellers in one of Nassau County’s premier communities.",
     h1: "East Hills Real\u00a0Estate",
