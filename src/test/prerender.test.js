@@ -47,7 +47,11 @@ describe('server render', () => {
     const guide = render('/manhasset/buyers-guide').html;
     expect(guide).toContain('/guides/manhasset/hero.jpg');
     expect(guide).not.toContain('/towns/manhasset/hero');
-    expect(render('/roslyn/buyers-guide').html).not.toContain('/towns/roslyn/hero');
+    const roslynGuide = render('/roslyn/buyers-guide');
+    expect(roslynGuide.html).toContain('/guides/roslyn/hero.jpg');
+    expect(roslynGuide.html).toContain('Historic storefronts on Old Northern Boulevard in Roslyn, white clapboard shops with porches, a street lamp, and spring trees');
+    expect(roslynGuide.html).not.toContain('/towns/roslyn/hero');
+    expect(mergeSeo(roslynGuide.seo).meta).toContainEqual({ property: 'og:image', content: 'https://nicholasliappas.com/guides/roslyn/hero.jpg' });
   });
 
   it('does not put the hero video in the static home page', () => {
