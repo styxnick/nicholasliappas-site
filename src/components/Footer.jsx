@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { towns } from '../data/towns';
 import { guides } from '../data/guides';
+import { GOOGLE_BUSINESS_URL, LICENSE, OFFICE_ADDRESS, OFFICE_DISPLAY } from '../data/entity';
 import { FONT_SANS, FONT_MONO } from './styles';
 
 export default function Footer({ track }) {
@@ -34,7 +35,7 @@ export default function Footer({ track }) {
               color: '#fff',
               marginBottom: '16px'
             }}>
-              Licensed Associate Real Estate Broker specializing in residential, commercial, and development sales across the North Shore, Queens and North Fork.
+              Nicholas Liappas (Nick Liappas), Co-Principal of The Liappas Team at Compass. Seller and buyer representation for luxury homes, teardowns, gut renovations, land, and development on the North Shore, in Queens, and on the North Fork. NY license {LICENSE}.
             </p>
             {/* Compass accoutrement: the needle (45°, weight 6–9% of length) and the
                 office coordinates in mono with prime marks, kept small and technical. */}
@@ -63,14 +64,6 @@ export default function Footer({ track }) {
                   <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
                   <rect x="2" y="9" width="4" height="12" />
                   <circle cx="4" cy="4" r="2" />
-                </svg>
-              </a>
-              <a href="https://x.com/nickliappas" target="_blank" rel="noopener noreferrer"
-                 onClick={() => track('social_click', { network: 'x', placement: 'footer' })}
-                 aria-label="Follow Nicholas Liappas on X"
-                 style={{ color: '#fff', textDecoration: 'none' }}>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                 </svg>
               </a>
             </div>
@@ -168,6 +161,17 @@ export default function Footer({ track }) {
                  }}>
                 516-214-7761
               </a>
+              <a href="tel:516-517-4751"
+                 onClick={() => track('phone_click', { placement: 'footer_office' })}
+                 style={{
+                   fontFamily: FONT_SANS,
+                   fontSize: '13px',
+                   color: '#fff',
+                   textDecoration: 'none'
+                 }}>
+                Office {OFFICE_DISPLAY}
+              </a>
+              <p style={{ fontFamily: FONT_SANS, fontSize: '13px', color: '#fff', margin: 0 }}>{OFFICE_ADDRESS}</p>
               <a href="mailto:nicholas.liappas@compass.com"
                  onClick={() => track('email_click', { placement: 'footer' })}
                  style={{
@@ -177,6 +181,11 @@ export default function Footer({ track }) {
                    textDecoration: 'none'
                  }}>
                 nicholas.liappas@compass.com
+              </a>
+              <a href={GOOGLE_BUSINESS_URL} target="_blank" rel="noopener noreferrer"
+                 onClick={() => track('social_click', { network: 'google_business', placement: 'footer' })}
+                 style={{ fontFamily: FONT_SANS, fontSize: '13px', color: '#fff', textDecoration: 'none' }}>
+                Google Business Profile
               </a>
               <Link to="/home-valuation"
                 style={{

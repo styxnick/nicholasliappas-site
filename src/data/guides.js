@@ -133,7 +133,7 @@ export const guides = {
             ['New construction and teardowns.', 'Buyers increasingly replace smaller homes with new builds. Village and town rules on setbacks, height and lot coverage shape what you can build, so it’s worth checking before you buy.'],
             ['Condos, co-ops and townhomes.', 'Options are limited. Georgetown Commons is a beautiful community very close to the LIRR.'],
           ]),
-          p('With a background in construction, I walk every showing looking at what’s behind the walls, not just the finishes. The most common surprises in older Manhasset homes are cesspools nearing the end of their life, outdated electrical and plumbing, water in basements, and unpermitted renovations. For any home you’re considering, I can give you a sense of what a renovation or new build would cost.', 'A builder’s eye on older homes.'),
+          p('With a background in construction, I walk every showing looking at what’s behind the walls, not just the finishes. The most common surprises in older Manhasset homes are cesspools nearing the end of their life, outdated electrical and plumbing, water in basements, and unpermitted renovations. For any home you’re considering, I can give you a sense of what a renovation or new build would cost. Construction costs are similar from town to town on the North Shore. For a seller, village rules on floor area, setbacks, and lot coverage are how a teardown lot is priced. For a buyer, they are part of the all-in budget, along with the land price, property taxes, and the resale ceiling.', 'A builder’s eye on older homes.'),
         ],
       },
       {
@@ -390,7 +390,7 @@ export const guides = {
             ['Condos, co-ops and townhomes', 'are more plentiful here than in most North Shore towns, especially near downtown, the train and the waterfront in Manorhaven and Port Washington North. A good option for downsizers and first-time buyers.'],
             ['New construction and teardowns', 'are common in the established neighborhoods. Village and town rules on setbacks, height and lot coverage shape what you can build.'],
           ]),
-          p('With a background in construction, I walk every showing looking at what’s behind the walls, not just the finishes. On older homes I look for aging cesspools, outdated electrical and plumbing, water in basements and unpermitted work. On waterfront homes I add bulkheads, docks and flood exposure. For any home you’re considering, I can give you a sense of what a renovation or new build would cost.', 'A builder’s eye on older homes.'),
+          p('With a background in construction, I walk every showing looking at what’s behind the walls, not just the finishes. On older homes I look for aging cesspools, outdated electrical and plumbing, water in basements and unpermitted work. On waterfront homes I add bulkheads, docks and flood exposure. For any home you’re considering, I can give you a sense of what a renovation or new build would cost. Construction costs are similar from town to town on the North Shore. For a seller, village rules on floor area, setbacks, and lot coverage are how a teardown lot is priced. For a buyer, they are part of the all-in budget, along with the land price, property taxes, and the resale ceiling.', 'A builder’s eye on older homes.'),
         ],
       },
       {
@@ -666,7 +666,7 @@ export const guides = {
             ['Condos and townhomes', 'offer a lower-maintenance option, including the waterfront Roslyn Landing development in the village.'],
             ['New construction and teardowns', 'are common in East Hills and Roslyn Heights. Village and town rules on setbacks, height and lot coverage shape what you can build.'],
           ]),
-          p('With a background in construction, I walk every showing looking at what’s behind the walls, not just the finishes. In the Roslyn area I pay particular attention to cesspools, since much of East Hills and Greenvale has no sewers, as well as steep lots and drainage on the hills, outdated electrical and plumbing, and unpermitted work. For any home you’re considering, I can give you a sense of what a renovation or new build would cost.', 'A builder’s eye on older homes.'),
+          p('With a background in construction, I walk every showing looking at what’s behind the walls, not just the finishes. In the Roslyn area I pay particular attention to cesspools, since much of East Hills and Greenvale has no sewers, as well as steep lots and drainage on the hills, outdated electrical and plumbing, and unpermitted work. For any home you’re considering, I can give you a sense of what a renovation or new build would cost. Construction costs are similar from town to town on the North Shore. For a seller, village rules on floor area, setbacks, and lot coverage are how a teardown lot is priced. For a buyer, they are part of the all-in budget, along with the land price, property taxes, and the resale ceiling.', 'A builder’s eye on older homes.'),
         ],
       },
       {

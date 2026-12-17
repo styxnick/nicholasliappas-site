@@ -26,6 +26,11 @@ const both = (name) => ({
   a: `Yes. Nicholas Liappas works with people buying a home in ${name} and with people selling one. The first step on either side is a conversation about the house, the timing, and which school district and train station actually apply to that address.`,
 });
 
+const feasibility = (name) => ({
+  q: `Can Nicholas Liappas represent a seller or a buyer on a teardown or gut renovation in ${name}?`,
+  a: `Yes. A seller in ${name} can hire him to price a house, an older home a buyer may replace, or a teardown and land-value lot from the sales and listings around that address, and to say what to repair before a showing and what to leave alone. A buyer can hire him to read a luxury home, a teardown, or a gut renovation against the all-in cost, including what the village allows for floor area, setbacks, and lot coverage. Construction costs are similar from town to town on the North Shore. The number changes with the land price, those village rules, property taxes, and the resale ceiling. A listing is marketed through Compass, with outreach to end-user buyers and to builders and developers.`,
+});
+
 export const townPages = {
   manhasset: {
     neighborhoods: {
@@ -59,6 +64,7 @@ export const townPages = {
       worth('Manhasset'),
       prep('Manhasset'),
       both('Manhasset'),
+      feasibility('Manhasset'),
     ],
     nearby: [
       { slug: 'port-washington', anchor: 'Homes for sale in Port Washington' },
@@ -98,6 +104,7 @@ export const townPages = {
       worth('Port Washington'),
       prep('Port Washington'),
       both('Port Washington'),
+      feasibility('Port Washington'),
     ],
     nearby: [
       { slug: 'manhasset', anchor: 'Homes for sale in Manhasset' },
@@ -137,6 +144,7 @@ export const townPages = {
       worth('Roslyn'),
       prep('Roslyn'),
       both('Roslyn'),
+      feasibility('Roslyn'),
     ],
     nearby: [
       { slug: 'east-hills', anchor: 'East Hills real estate and the village park' },
@@ -176,6 +184,7 @@ export const townPages = {
       worth('East Hills'),
       prep('East Hills'),
       both('East Hills'),
+      feasibility('East Hills'),
     ],
     nearby: [
       { slug: 'roslyn', anchor: 'Roslyn real estate and the historic village' },
@@ -214,6 +223,7 @@ export const townPages = {
       worth('Glen Head'),
       prep('Glen Head'),
       both('Glen Head'),
+      feasibility('Glen Head'),
     ],
     nearby: [
       { slug: 'glenwood-landing', anchor: 'Glenwood Landing on Hempstead Harbor' },
@@ -252,6 +262,7 @@ export const townPages = {
       worth('Glenwood Landing'),
       prep('Glenwood Landing'),
       both('Glenwood Landing'),
+      feasibility('Glenwood Landing'),
     ],
     nearby: [
       { slug: 'glen-head', anchor: 'Glen Head homes and Glen Head station' },

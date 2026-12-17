@@ -65,7 +65,12 @@ export function buildDocument(template, html, seoConfigs) {
   for (const schema of seo.schemas) {
     extra.push(`<script type="application/ld+json" ${SSR_ATTR}>${JSON.stringify(schema).replace(/<\//g, '<\\/')}</script>`);
   }
-  if (extra.length) out = out.replace('</head>', `    ${extra.join('\n    ')}\n  </head>`);
+  // A function replacement, not a string: JSON-LD can contain "$" ($150M, priceRange),
+  // and String.replace would treat "$$" in a string replacement as one "$".
+  if (extra.length) {
+    const block = `    ${extra.join('\n    ')}\n  </head>`;
+    out = out.replace('</head>', () => block);
+  }
   return out;
 }
 
