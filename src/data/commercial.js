@@ -91,6 +91,8 @@ export const faqs = [
     a: 'In most commercial leases the landlord pays the brokerage commission, including the tenant’s broker. I’ll confirm how it works on your specific deal up front.' },
   { q: 'How long does a commercial lease or sale take?',
     a: 'A straightforward lease can take 30 to 90 days from tour to signing. Sales typically run 60 to 120 days or more depending on due diligence, financing and approvals.' },
+  { q: 'Do you represent sellers and buyers of land and development sites?',
+    a: 'Yes. For a seller I price the site on zoning, yield, and what can legally be built, so the number is what a developer would pay, and I reach builders and developers through Compass and by direct outreach. For a buyer or developer I check that feasibility before price, and I source sites and talk to owners about assemblage. Construction costs are similar from town to town on the North Shore. Land price, village rules (floor area, setbacks, and lot coverage), property taxes, and the resale ceiling are what change the all-in number.' },
   { q: 'Can you help with a 1031 exchange?',
     a: 'Yes. I help identify replacement properties within the 45-day window and coordinate timing with your qualified intermediary, CPA and attorney. (I don’t give tax or legal advice; your advisors make those calls.)' },
 ];

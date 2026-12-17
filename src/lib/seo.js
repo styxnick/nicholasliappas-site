@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
+import { SITE_URL } from '../data/entity.js';
 
-export const SITE_URL = 'https://nicholasliappas.com';
+export { SITE_URL };
 
 const MANAGED_ATTR = 'data-seo';
 
@@ -90,6 +91,7 @@ export function pageMeta({ title, description, path, ogType = 'website' }) {
     title,
     meta: [
       { name: 'description', content: description },
+      { name: 'robots', content: 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' },
       { property: 'og:title', content: title },
       { property: 'og:description', content: description },
       { property: 'og:url', content: url },

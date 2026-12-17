@@ -9,7 +9,7 @@ const SITE_URL = 'https://nicholasliappas.com';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 const paths = sitePaths();
-const lastmod = '2026-12-08';
+const lastmod = '2026-12-17';
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

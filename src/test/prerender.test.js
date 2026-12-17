@@ -102,6 +102,14 @@ describe('buildDocument', () => {
     expect(JSON.parse(scripts[0].replace(/<[^>]+>/g, ''))['@context']).toBe('https://schema.org');
   });
 
+  it('keeps dollar signs in JSON-LD that a string replacement would eat', () => {
+    const out = buildDocument(template, '<p>x</p>', [{
+      schemas: [{ '@context': 'https://schema.org', '@type': 'Offer', priceRange: '$$$', description: 'Team figure of $150M+' }],
+    }]);
+    expect(out).toContain('"priceRange":"$$$"');
+    expect(out).toContain('Team figure of $150M+');
+  });
+
   it('escapes title and meta content', () => {
     const out = buildDocument(template, '<p>x</p>', [{ title: 'A "q" <b>', meta: [{ name: 'description', content: 'd & "e"' }] }]);
     expect(out).toContain('<title>A &quot;q&quot; &lt;b&gt;</title>');

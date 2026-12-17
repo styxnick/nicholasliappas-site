@@ -32,7 +32,7 @@ describe('seo copy', () => {
       expect(html).not.toMatch(/\$\d/);
       const schemas = mergeSeo(seo).schemas || mergeSeo(seo).schema || [];
       const faq = (seo.flatMap((c) => c.schemas || [])).find((s) => s['@type'] === 'FAQPage');
-      expect(faq.mainEntity).toHaveLength(5);
+      expect(faq.mainEntity).toHaveLength(6);
       const types = seo.flatMap((c) => c.schemas || []).map((s) => s['@type']);
       expect(types).not.toContain('RealEstateAgent');
       expect(JSON.stringify(seo)).toContain('https://nicholasliappas.com/#business');
@@ -70,7 +70,15 @@ describe('seo copy', () => {
     const home = render('/');
     expect(home.html).toContain('North Fork Real Estate Agent');
     expect(JSON.stringify(home.seo)).toContain('https://www.compass.com/agents/the-liappas-team/');
-    expect(JSON.stringify(home.seo)).toContain('https://x.com/nickliappas');
+    expect(JSON.stringify(home.seo)).toContain('https://www.compass.com/agents/nicholas-liappas/');
+    expect(JSON.stringify(home.seo)).toContain('https://www.onekeymls.com/realtor/agents/Nicholas-S-Liappas/147180');
+    expect(JSON.stringify(home.seo)).toContain('https://www.google.com/maps/search/?api=1&query=The+Liappas+Team+at+Compass+1468+Northern+Blvd+Manhasset+NY+11030');
+    expect(JSON.stringify(home.seo)).not.toContain('x.com');
+    expect(JSON.stringify(home.seo)).not.toContain('AggregateRating');
+    expect(home.html).toContain('Google Business Profile');
+    expect(home.html).toContain('For sellers');
+    expect(home.html).toContain('For buyers');
+    expect(home.html).not.toContain('x.com/nickliappas');
     const crumbs = home.seo.flatMap((c) => c.schemas || []).find((s) => s['@type'] === 'BreadcrumbList');
     expect(crumbs.itemListElement).toHaveLength(1);
     expect(crumbs.itemListElement[0].name).toBe('Home');

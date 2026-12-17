@@ -4,6 +4,10 @@ import { getStyles, FONT_SANS, FONT_SERIF } from '../components/styles';
 import ContactForm from '../components/ContactForm';
 import { useSeo, SITE_URL } from '../lib/seo';
 import { GOOGLE_REVIEWS_URL } from '../data/site';
+import {
+  HOME_TITLE, HOME_DESCRIPTION, ID, entityGraph, faqPage, breadcrumbList, homeFaqs,
+  OFFICE_DISPLAY, LICENSE, OFFICE_ADDRESS,
+} from '../data/entity';
 import { guides } from '../data/guides';
 import { useMediaQuery } from '../lib/useMediaQuery';
 
@@ -49,34 +53,36 @@ export default function Home({ track }) {
   }, [activeTestimonial, testimonials.length]);
 
   const schemas = [
-      { "@context": "https://schema.org", "@type": "WebSite", "name": "Nicholas Liappas – The Liappas Team at Compass", "url": "https://nicholasliappas.com", "inLanguage": "en-US" },
-      { "@context": "https://schema.org", "@type": "Person", "@id": "https://nicholasliappas.com/#person", "name": "Nicholas Liappas", "givenName": "Nicholas", "familyName": "Liappas", "jobTitle": "Licensed Associate Real Estate Broker", "url": "https://nicholasliappas.com", "image": "https://nicholasliappas.com/nicholas-headshot.jpg", "telephone": "+1-516-214-7761", "email": "nicholas.liappas@compass.com", "alumniOf": { "@type": "CollegeOrUniversity", "name": "Stony Brook University" }, "knowsLanguage": [{"@type":"Language","name":"English"},{"@type":"Language","name":"Greek"}], "worksFor": { "@type": "Organization", "name": "Compass", "url": "https://www.compass.com" }, "address": { "@type": "PostalAddress", "addressLocality": "Manhasset", "addressRegion": "NY", "postalCode": "11030", "addressCountry": "US" }, "sameAs": ["https://instagram.com/nicholasliappas","https://www.linkedin.com/in/nicholas-liappas-73482128/","https://x.com/nickliappas","https://www.facebook.com/nickliappas/","https://www.compass.com/agents/nicholas-liappas/","https://www.compass.com/agents/the-liappas-team/"] },
-      { "@context": "https://schema.org", "@type": ["RealEstateAgent","LocalBusiness"], "@id": "https://nicholasliappas.com/#business", "name": "Nicholas Liappas – The Liappas Team at Compass", "alternateName": ["The Liappas Team","Nicholas Liappas Compass"], "url": "https://nicholasliappas.com", "logo": "https://nicholasliappas.com/logo-black.png", "image": "https://nicholasliappas.com/nicholas-headshot.jpg", "telephone": "+1-516-214-7761", "email": "nicholas.liappas@compass.com", "priceRange": "$$$", "address": { "@type": "PostalAddress", "streetAddress": "1468 Northern Blvd", "addressLocality": "Manhasset", "addressRegion": "NY", "postalCode": "11030", "addressCountry": "US" }, "geo": { "@type": "GeoCoordinates", "latitude": "40.7979", "longitude": "-73.7004" }, "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "08:00", "closes": "20:00" }, "areaServed": [{"@type":"City","name":"Manhasset"},{"@type":"City","name":"Port Washington"},{"@type":"City","name":"Roslyn"},{"@type":"City","name":"East Hills"},{"@type":"City","name":"Glen Head"},{"@type":"City","name":"Glenwood Landing"},{"@type":"City","name":"Great Neck"},{"@type":"City","name":"Bayside"},{"@type":"City","name":"Greenport"},{"@type":"City","name":"Cutchogue"},{"@type":"AdministrativeArea","name":"Nassau County, NY"},{"@type":"AdministrativeArea","name":"Suffolk County, NY"},{"@type":"AdministrativeArea","name":"Queens, NY"},{"@type":"AdministrativeArea","name":"North Shore, Long Island"},{"@type":"AdministrativeArea","name":"North Fork, Long Island"}], "sameAs": ["https://instagram.com/nicholasliappas","https://www.linkedin.com/in/nicholas-liappas-73482128/","https://x.com/nickliappas","https://www.facebook.com/nickliappas/","https://www.compass.com/agents/nicholas-liappas/","https://www.compass.com/agents/the-liappas-team/","https://maps.google.com/?cid=8697876814809743847"] },
-      { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type":"Question","name":"What areas does Nicholas Liappas serve?","acceptedAnswer":{"@type":"Answer","text":"Nicholas Liappas serves Long Island's North Shore (Manhasset, Port Washington, Roslyn, East Hills, Glen Head, Glenwood Landing, Great Neck, Oyster Bay), Queens (Bayside, Flushing), and the North Fork (Greenport, Cutchogue, Southold)."}},{"@type":"Question","name":"What makes Nicholas Liappas different?","acceptedAnswer":{"@type":"Answer","text":"Nicholas brings 8 years of real estate experience combined with a hands-on construction background, delivering record-breaking results including the highest-selling 1-bedroom co-op price in Roslyn Gardens history."}},{"@type":"Question","name":"How can I contact Nicholas Liappas?","acceptedAnswer":{"@type":"Answer","text":"Call 516-214-7761, email nicholas.liappas@compass.com, or submit a consultation request at nicholasliappas.com. Available 7 days a week, 8AM–8PM."}}] },
-      { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type":"ListItem","position":1,"name":"Home","item":"https://nicholasliappas.com"}] }
+    ...entityGraph(),
+    faqPage(homeFaqs, `${SITE_URL}/#faq`, {
+      url: `${SITE_URL}/`,
+      isPartOf: { '@id': ID.website },
+      about: { '@id': ID.person },
+    }),
+    breadcrumbList([{ name: 'Home', item: `${SITE_URL}/` }], `${SITE_URL}/#breadcrumb`),
   ];
 
   useSeo({
-    title: 'Nicholas Liappas | North Shore, Queens and North Fork Real Estate',
+    title: HOME_TITLE,
     meta: [
-      { name: 'description', content: 'Licensed Associate Real Estate Broker at Compass. Residential, commercial and development sales on the North Shore, in Queens and on the North Fork.' },
-      { name: 'keywords', content: 'Nicholas Liappas, Nicholas Liappas realtor, Nicholas Liappas Compass, Liappas Team, real estate agent Manhasset NY, real estate agent Port Washington NY, real estate agent Roslyn NY, real estate agent East Hills NY, real estate agent Glen Head NY, real estate agent Glenwood Landing NY, real estate agent Great Neck NY, real estate agent Bayside Queens, real estate agent North Fork NY, real estate broker North Shore Long Island, luxury homes North Shore Long Island, homes for sale Manhasset, homes for sale Port Washington, homes for sale Roslyn, homes for sale East Hills, homes for sale Glen Head, homes for sale Glenwood Landing, homes for sale Great Neck, Compass real estate Long Island, buy home Long Island, sell home Long Island, commercial real estate Long Island, developer sales Long Island, Nassau County realtor, Suffolk County realtor, North Fork luxury homes' },
+      { name: 'description', content: HOME_DESCRIPTION },
+      { name: 'keywords', content: 'Nicholas Liappas, Nick Liappas, The Liappas Team at Compass, teardown broker North Shore Long Island, gut renovation feasibility Long Island, land assemblage Nassau County, development sales Long Island, luxury homes North Shore, real estate agent Manhasset NY, real estate agent Port Washington NY, real estate agent Roslyn NY, real estate agent East Hills NY, real estate agent Glen Head NY, real estate agent Glenwood Landing NY, real estate agent Great Neck NY, real estate agent Bayside Queens, real estate agent North Fork NY, Nicholas Liappas Compass, commercial real estate Long Island, Nassau County realtor, Suffolk County realtor' },
       { name: 'author', content: 'Nicholas Liappas' },
       { name: 'robots', content: 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' },
       { name: 'googlebot', content: 'index, follow, max-snippet:-1, max-image-preview:large' },
       { name: 'geo.region', content: 'US-NY' },
       { name: 'geo.placename', content: 'Manhasset, New York' },
-      { name: 'geo.position', content: '40.7979;-73.7004' },
-      { name: 'ICBM', content: '40.7979, -73.7004' },
+      { name: 'geo.position', content: '40.793234;-73.692156' },
+      { name: 'ICBM', content: '40.793234, -73.692156' },
       { name: 'revisit-after', content: '7 days' },
       { name: 'language', content: 'English' },
       { name: 'category', content: 'Real Estate' },
       { name: 'coverage', content: 'Long Island, Queens, North Fork, New York' },
-      { property: 'og:title', content: 'Nicholas Liappas | Real Estate Broker | North Shore, Queens and North Fork NY' },
-      { property: 'og:description', content: 'Licensed Associate Real Estate Broker at Compass. Record-breaking results for buyers and sellers across Manhasset, Port Washington, Roslyn, East Hills, Glen Head, Glenwood Landing, Great Neck, Bayside and North Fork. Built Different, Sold Better.' },
+      { property: 'og:title', content: HOME_TITLE },
+      { property: 'og:description', content: HOME_DESCRIPTION },
       { property: 'og:url', content: `${SITE_URL}/` },
-      { name: 'twitter:title', content: 'Nicholas Liappas | Real Estate Broker | North Shore, Queens and North Fork NY' },
-      { name: 'twitter:description', content: 'Licensed Associate Real Estate Broker at Compass. Record-breaking results for buyers and sellers across Long Island and Queens. Built Different, Sold Better.' },
+      { name: 'twitter:title', content: HOME_TITLE },
+      { name: 'twitter:description', content: HOME_DESCRIPTION },
     ],
     links: [{ rel: 'canonical', href: `${SITE_URL}/` }],
     schemas,
@@ -154,6 +160,17 @@ export default function Home({ track }) {
 
           <p style={{
             fontFamily: FONT_SANS,
+            fontSize: 'clamp(13px, 2vw, 16px)',
+            fontWeight: 500,
+            letterSpacing: smallScreen ? '1px' : '2px',
+            textTransform: 'uppercase',
+            marginBottom: '16px',
+          }}>
+            For Sellers and Buyers
+          </p>
+
+          <p style={{
+            fontFamily: FONT_SANS,
             fontSize: 'clamp(14px, 2vw, 18px)',
             fontWeight: 500,
             letterSpacing: smallScreen ? '2px' : '5px',
@@ -167,12 +184,12 @@ export default function Home({ track }) {
             fontFamily: FONT_SANS,
             fontSize: '13px',
             fontWeight: 400,
-            maxWidth: '600px',
+            maxWidth: '640px',
             margin: '0 auto 48px',
             lineHeight: 1.5,
             textShadow: '0 1px 14px rgba(0,0,0,0.7), 0 0 2px rgba(0,0,0,0.5)'
           }}>
-            Licensed Associate Real Estate Broker specializing in residential, commercial, and development sales across the North Shore, Queens and North Fork markets.
+            Nicholas Liappas (Nick Liappas), Licensed Associate Real Estate Broker and Co-Principal of The Liappas Team at Compass. Seller and buyer representation for luxury homes, teardowns, gut renovations, land, and development across the North Shore, Queens, and the North Fork.
           </p>
 
           <div style={{ display: 'flex', gap: '20px', justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -231,15 +248,15 @@ export default function Home({ track }) {
               marginBottom: '40px',
               maxWidth: '480px'
             }}>
-              Whether you’re buying your dream home, selling for top dollar, or exploring investment opportunities across the North Shore, Queens, or North Fork—I bring a consultative approach with construction expertise that protects your investment.
+              Selling for top dollar or buying with a clear all-in number. I represent homeowners and buyers across the North Shore, Queens, and the North Fork, and I read the house and the lot with a construction background before either side commits.
             </p>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', marginBottom: '40px' }}>
               {[
-                'Construction expertise that identifies critical issues',
-                'Deep local knowledge as a North Shore native',
-                'Record-breaking results for sellers',
-                'Commercial sales and developer relationships',
+                'Sellers: pricing from the sales around that address, and what to repair before a showing',
+                'Buyers: teardown and gut-renovation feasibility against an all-in budget',
+                'Village zoning, floor area, setbacks, and lot coverage, read before the price',
+                'Compass marketing, and outreach to end-user buyers and to builders and developers',
               ].map((item, i) => (
                 <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
                   <span style={{ color: '#000', fontSize: '8px' }}>◆</span>
@@ -267,6 +284,16 @@ export default function Home({ track }) {
                    textDecoration: 'none',
                  }}>
                 M: 516-214-7761
+              </a>
+              <a href="tel:516-517-4751"
+                 onClick={() => track('phone_click', { placement: 'contact_office' })}
+                 style={{
+                   fontFamily: FONT_SANS,
+                   fontSize: '14px',
+                   color: '#000',
+                   textDecoration: 'none',
+                 }}>
+                O: {OFFICE_DISPLAY}
               </a>
               <a href="mailto:nicholas.liappas@compass.com"
                  onClick={() => track('email_click', { placement: 'contact' })}
@@ -316,23 +343,23 @@ export default function Home({ track }) {
                 </svg>
                 LinkedIn
               </a>
-              <a href="https://x.com/nickliappas" target="_blank" rel="noopener noreferrer"
-                 onClick={() => track('social_click', { network: 'x', placement: 'contact' })}
+              <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer"
+                 onClick={() => track('social_click', { network: 'google_business', placement: 'contact' })}
                  style={{
                    fontFamily: FONT_SANS,
                    fontSize: '14px',
                    color: '#000',
                    textDecoration: 'none',
                    marginTop: '4px',
-                   display: 'flex',
-                   alignItems: 'center',
-                   gap: '8px'
                  }}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                </svg>
-                @nickliappas
+                Google Business Profile
               </a>
+              <p style={{ fontFamily: FONT_SANS, fontSize: '12px', color: '#000', marginTop: '8px' }}>
+                {OFFICE_ADDRESS}
+              </p>
+              <p style={{ fontFamily: FONT_SANS, fontSize: '12px', color: '#000' }}>
+                NY Real Estate License {LICENSE}
+              </p>
             </div>
           </div>
 
@@ -397,7 +424,7 @@ export default function Home({ track }) {
 
           <div>
             <p style={styles.sectionSubtitle}>Meet Nicholas</p>
-            <h2 style={styles.sectionTitle}>Your Trusted North Shore Real&nbsp;Estate Team</h2>
+            <h2 style={styles.sectionTitle}>For Sellers and Buyers</h2>
             <p style={{
               fontFamily: FONT_SANS,
               fontSize: '14px',
@@ -405,7 +432,7 @@ export default function Home({ track }) {
               color: '#000',
               marginBottom: '24px'
             }}>
-              As a native of the North Shore and co-principal of The Liappas Team at Compass, I bring a unique combination of deep local knowledge and hands-on construction expertise to every transaction.
+              I am Nicholas Liappas, a Licensed Associate Real Estate Broker and Co-Principal of The Liappas Team at Compass, and a native of the North Shore. I represent sellers and buyers of luxury homes, teardowns, gut renovations, land, and development sites across the North Shore, Queens, and the North Fork.
             </p>
             <p style={{
               fontFamily: FONT_SANS,
@@ -414,7 +441,7 @@ export default function Home({ track }) {
               color: '#000',
               marginBottom: '24px'
             }}>
-              My background in construction allows me to identify critical issues that may impact your real estate investment, while helping you visualize a home’s true potential through cost-effective modifications and strategic upgrades.
+              For sellers, I price from the sales and listings around that address. On the house you are selling, a construction background is a read of what to repair before anyone walks through, and what to leave alone. On a teardown, an older home a buyer may replace, or a development site, I price what the village allows a builder to build, and I put the property in front of end-user buyers and builders through Compass.
             </p>
             <p style={{
               fontFamily: FONT_SANS,
@@ -423,7 +450,7 @@ export default function Home({ track }) {
               color: '#000',
               marginBottom: '24px'
             }}>
-              Beyond residential sales, I specialize in commercial real estate transactions, connecting property owners with developers seeking prime locations for new construction and mixed-use projects throughout Long Island and Queens.
+              For buyers, including luxury homebuyers and people moving from New York City, I walk the house and underwrite the purchase before you offer. A teardown is the land plus what the village allows. A gut renovation is the house that stays, plus the work. Construction costs are similar from town to town on the North Shore. The all-in budget changes with the land price, village zoning (floor area ratio, setbacks, and lot coverage), property taxes, and the resale ceiling. Through Compass Private Exclusives I can also show homes that are not yet on the open market.
             </p>
 
             <div style={{
@@ -433,7 +460,7 @@ export default function Home({ track }) {
               paddingTop: '32px',
               borderTop: '1px solid #ccc'
             }}>
-              {['Buyer\'s Agent', 'Listing Agent', 'Commercial', 'Relocation', 'Consulting'].map((spec, i) => (
+              {['Seller Representation', 'Buyer Representation', 'Teardowns', 'Gut Renovations', 'Land & Development', 'Commercial'].map((spec, i) => (
                 <span key={i} style={{
                   fontFamily: FONT_SANS,
                   fontSize: '10px',
@@ -450,8 +477,11 @@ export default function Home({ track }) {
               <p style={{ fontFamily: FONT_SANS, fontSize: '12px', color: '#000', marginBottom: '8px' }}>
                 Languages: English and Greek
               </p>
-              <p style={{ fontFamily: FONT_SANS, fontSize: '12px', color: '#000' }}>
+              <p style={{ fontFamily: FONT_SANS, fontSize: '12px', color: '#000', marginBottom: '8px' }}>
                 Education: Stony Brook University, B.A. Philosophy
+              </p>
+              <p style={{ fontFamily: FONT_SANS, fontSize: '12px', color: '#000' }}>
+                NY Real Estate License {LICENSE} · {OFFICE_ADDRESS}
               </p>
             </div>
           </div>
@@ -520,7 +550,7 @@ export default function Home({ track }) {
                   letterSpacing: '0.08em',
                   textTransform: 'uppercase',
                   color: '#000'
-                }}>In Sales Volume</span>
+                }}>Team Sales Volume</span>
               </div>
               <div>
                 <span style={{
@@ -536,7 +566,7 @@ export default function Home({ track }) {
                   letterSpacing: '0.08em',
                   textTransform: 'uppercase',
                   color: '#000'
-                }}>Transactions Closed</span>
+                }}>Team Transactions</span>
               </div>
               <div>
                 <span style={{
@@ -626,26 +656,26 @@ export default function Home({ track }) {
           }}>
             {[
               {
+                title: 'Seller Representation',
+                description: 'Pricing from the sales around your address, a construction read of what to repair and what to leave alone, and Compass marketing with outreach to end-user buyers, builders, and developers. Luxury homes, older houses, teardowns, and development sites.',
+                icon: '◈'
+              },
+              {
                 title: 'Buyer Representation',
-                description: 'With deep understanding of design, construction, and renovation, I help you visualize potential and identify issues before they become problems.',
+                description: 'For luxury homebuyers, moves from New York City, and teardown or gut-renovation purchases. I walk the property and read the all-in cost, including village floor area, setbacks, and lot coverage, before you offer.',
                 icon: '⌂',
                 guideLinks: true
               },
               {
-                title: 'Seller Services',
-                description: 'Strategic marketing, expert pricing, and skilled negotiation that delivers results. Record-breaking sales and multiple offers are the standard.',
-                icon: '◈'
-              },
-              {
-                title: 'Commercial and Development',
-                description: 'Specialized expertise in commercial real estate sales to developers. From land assemblage to mixed-use properties, I connect sellers with qualified developers for maximum returns.',
+                title: 'Land and Development',
+                description: 'Sellers of land and development sites are priced on what a builder can legally build. Buyers and developers get site sourcing, assemblage, and the same feasibility read before price.',
                 icon: '◆',
                 to: '/commercial',
                 cta: 'Commercial services →'
               },
               {
                 title: 'Relocation and Consulting',
-                description: 'Whether you\'re moving to Long Island or exploring investment opportunities, I provide comprehensive market analysis and timely guidance.',
+                description: 'For sellers leaving a North Shore house and for buyers arriving from New York City. The market analysis and the construction read cover the house you have and the house you want.',
                 icon: '◇'
               },
             ].map((service, i) => {
@@ -675,7 +705,7 @@ export default function Home({ track }) {
                 {service.guideLinks && Object.values(guides).map((g) => (
                   <Link key={g.slug} to={`/${g.slug}/buyers-guide`}
                     onClick={() => track('cta_click', { cta: 'buyers_guide', town: g.slug, placement: 'services' })}
-                    style={{ fontFamily: FONT_SANS, fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: '#000', fontWeight: 500, display: 'inline-block', marginTop: '20px', display: 'block', textDecoration: 'none' }}>
+                    style={{ fontFamily: FONT_SANS, fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: '#000', fontWeight: 500, marginTop: '20px', display: 'block', textDecoration: 'none' }}>
                     {g.town} Buyer’s Guide →
                   </Link>
                 ))}
@@ -686,6 +716,20 @@ export default function Home({ track }) {
               );
             })}
           </div>
+        </div>
+      </section>
+
+      {/* Questions an answer engine can quote. Same strings as the FAQPage JSON-LD. */}
+      <section id="faq" aria-label="Questions for sellers and buyers" style={{ padding: '120px 5%', background: '#fff', borderTop: '1px solid #ccc', scrollMarginTop: '72px' }}>
+        <div style={{ maxWidth: '800px', margin: '0 auto' }}>
+          <p style={styles.sectionSubtitle}>Sellers and Buyers</p>
+          <h2 style={{ ...styles.sectionTitle, marginBottom: '48px' }}>Questions Nicholas Liappas Answers</h2>
+          {homeFaqs.map((f) => (
+            <div key={f.q} style={{ padding: '28px 0', borderTop: '1px solid #ccc' }}>
+              <h3 style={{ fontSize: '22px', fontWeight: 400, lineHeight: 1.3, margin: '0 0 12px' }}>{f.q}</h3>
+              <p style={{ fontFamily: FONT_SANS, fontSize: '15px', lineHeight: 1.6, color: '#000', margin: 0 }}>{f.a}</p>
+            </div>
+          ))}
         </div>
       </section>
 

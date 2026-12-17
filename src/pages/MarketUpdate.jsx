@@ -3,6 +3,7 @@ import { marketUpdate as m } from '../data/marketUpdate';
 import { getStyles, FONT_SANS } from '../components/styles';
 import ComplianceNote from '../components/ComplianceNote';
 import { useSeo, pageMeta, SITE_URL } from '../lib/seo';
+import { ID } from '../data/entity';
 
 const INK = '#000';
 const body = { fontFamily: FONT_SANS, fontSize: '16px', lineHeight: 1.6, color: INK, margin: '0 0 20px' };
@@ -24,8 +25,8 @@ export default function MarketUpdate({ track }) {
         description: m.metaDescription,
         dateModified: '2026-12-07',
         url: SITE_URL + m.path,
-        author: { '@type': 'Person', '@id': `${SITE_URL}/#person`, name: 'Nicholas Liappas' },
-        publisher: { '@type': 'Organization', name: 'Nicholas Liappas – The Liappas Team at Compass' },
+        author: { '@id': ID.person, name: 'Nicholas Liappas' },
+        publisher: { '@id': ID.business, name: 'The Liappas Team at Compass' },
       },
       {
         '@context': 'https://schema.org',

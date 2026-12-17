@@ -6,6 +6,7 @@ import ContactForm from '../components/ContactForm';
 import Photo from '../components/Photo';
 import NotFound from './NotFound';
 import { useSeo, pageMeta, SITE_URL } from '../lib/seo';
+import { ID } from '../data/entity';
 
 const INK = '#000';
 const body = { fontFamily: FONT_SANS, fontSize: '16px', lineHeight: 1.5, color: '#000', margin: '0 0 20px' };
@@ -127,8 +128,8 @@ export default function BuyersGuide({ track }) {
         dateModified: guide.modifiedAt || guide.publishedAt,
         url: SITE_URL + path,
         image: heroImage,
-        author: { '@type': 'Person', '@id': `${SITE_URL}/#person`, name: 'Nicholas Liappas' },
-        publisher: { '@type': 'Organization', name: 'Nicholas Liappas – The Liappas Team at Compass', logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo-black.png` } },
+        author: { '@id': ID.person, name: 'Nicholas Liappas' },
+        publisher: { '@id': ID.business, name: 'The Liappas Team at Compass' },
         about: { '@type': 'City', name: guide.town },
       },
       {

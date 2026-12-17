@@ -66,8 +66,8 @@ describe('commercial data', () => {
     for (const p of propertyTypes) expect(typeof p.image).toBe('string');
   });
 
-  it('has six FAQs with question and answer', () => {
-    expect(faqs).toHaveLength(6);
+  it('has seven FAQs with question and answer', () => {
+    expect(faqs).toHaveLength(7);
     for (const f of faqs) { expect(f.q).toBeTruthy(); expect(f.a).toBeTruthy(); }
   });
 });

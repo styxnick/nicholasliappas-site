@@ -4,6 +4,7 @@ import { getStyles, FONT_SANS } from '../components/styles';
 import CommercialForm from '../components/CommercialForm';
 import Photo from '../components/Photo';
 import { useSeo, pageMeta, SITE_URL } from '../lib/seo';
+import { ID, webPage, faqPage, breadcrumbList } from '../data/entity';
 import { propertyTypes, whoIRepresent, walkthroughChecks, howItWorks, markets, greekLine, faqs, seo, complianceLine } from '../data/commercial';
 import { commercialTransactions } from '../data/commercialTransactions';
 import { commercialListings } from '../data/commercialListings';
@@ -46,42 +47,30 @@ export default function Commercial({ track }) {
       { name: 'keywords', content: 'commercial real estate, retail leasing, office space, medical office, land for sale, Manhasset, Port Washington, Queens, North Fork, Nicholas Liappas, Compass' },
     ],
     schemas: [
+      webPage({ path, name: seo.title, description: seo.description, about: ID.person, mainEntity: ID.person }),
       {
         '@context': 'https://schema.org',
-        '@type': 'RealEstateAgent',
-        '@id': `${SITE_URL}/#agent`,
-        name: 'Nicholas Liappas',
-        url,
-        image: `${SITE_URL}/nicholas-headshot.jpg`,
-        telephone: '+1-516-214-7761',
-        email: 'nicholas.liappas@compass.com',
-        address: { '@type': 'PostalAddress', streetAddress: '1468 Northern Blvd', addressLocality: 'Manhasset', addressRegion: 'NY', postalCode: '11030', addressCountry: 'US' },
-        parentOrganization: { '@type': 'Organization', name: 'Compass', url: 'https://www.compass.com' },
-        areaServed: ['North Shore, Long Island, NY', 'Queens, NY', 'North Fork, Long Island, NY'],
-        makesOffer: propertyTypes.map((p) => ({
-          '@type': 'Offer',
-          itemOffered: {
+        '@type': 'ItemList',
+        '@id': `${url}#services`,
+        name: 'Commercial services',
+        itemListElement: propertyTypes.map((p, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          item: {
             '@type': 'Service',
-            name: `${p.title} — ${p.tags.join(' & ')}`,
+            name: p.title,
+            description: p.text,
             serviceType: 'Commercial real estate brokerage',
-            provider: { '@id': `${SITE_URL}/#agent` },
+            provider: { '@id': ID.person },
             areaServed: ['North Shore, Long Island, NY', 'Queens, NY', 'North Fork, Long Island, NY'],
           },
         })),
       },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-      },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: 'Commercial', item: url },
-        ],
-      },
+      faqPage(faqs, `${url}#faq`, { about: { '@id': ID.person }, isPartOf: { '@id': ID.website } }),
+      breadcrumbList([
+        { name: 'Home', item: `${SITE_URL}/` },
+        { name: 'Commercial', item: url },
+      ], `${url}#breadcrumb`),
     ],
   });
 
